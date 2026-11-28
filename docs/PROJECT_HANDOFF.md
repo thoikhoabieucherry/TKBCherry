@@ -9,6 +9,34 @@
 > - [`2026-07-28 – 2026-08-09`](archive/PROJECT_HANDOFF_2026-07-28_2026-08-09.md)
 > Chính sách: đầu mỗi tháng, chuyển các mục của tháng trước vào `docs/archive/`.
 
+## 2026-11-28/29 THCS Củ Chi 2 TKB 5 (sid 0l2vcan0xx5, áp dụng 30/11) — KNS trung tâm cho 21 lớp phân hiệu, xếp lại toàn trường — ĐÃ GHI vào kho
+
+- **Chủ dự án**: xếp TKB 5 theo `phancong/thitran/moi 3` (`LUU Y GV 30.11.xlsx` = ghi chú GV cột K chữ đỏ, không có cột phân công; `PHAN PHOI TIET … (30.11).xls`)
+  + tin nhắn của trường + "đổi 4 lớp GDĐP cô Bảo Châu với thầy Tấn" + "nhớ quy luật cũ". Kho TKB 5 lúc nhận = bản sao TKB 4 bản 30/10 13:31
+  (bản "≤2 tiết/ngày" 30/10 tối chưa từng được ghi lên máy chủ nên luật `maxPeriods.day` không có trong kho).
+- **Khác TKB 4** (`scratch/tt7/tt7_prep.py live0.json base.json`, 1870 → **1891 tiết**):
+  1. KNS cho 21 lớp phân hiệu K6–K8, GV trung tâm mã `GV.KNS 01` … `GV.KNS 11` (11 dòng GV mới `GV123`–`GV133`), ô CỐ ĐỊNH chiều thứ 2:
+     tiết 3 = 6A8–6A13, 7A10–7A14 (chiều T2 đúng 3 tiết); tiết 4 = 6A7, 7A8, 7A9, 8A9–8A15 (chiều T2 đúng 4 tiết). Mỗi GV dạy tiết 3 một lớp + tiết 4 một lớp,
+     `GV.KNS 11` chỉ tiết 3 lớp 7A14 (buổi 1 tiết duy nhất của lưới, do trường thiết kế).
+  2. Trụ sở chính K6–K8 chiều T2: **tiết 3 = KNS, tiết 4 = STEM** theo file 30.11 (TKB 4 ngược lại), vẫn GVCN dạy.
+  3. Văn/Toán/Anh/KHTN/LSĐL: tiết đôi (đã có `lessonBlocks`) + **≤2 tiết/lớp/ngày ghi vào kho** `subject[mã].byClass[lớp].maxPeriods.day = 2` (295 dòng); GDTC không đôi, 0 lớp 2 tiết GDTC/ngày.
+  4. `TO.Anh`, `SĐ.Cường` bỏ nghỉ sáng T6; `TC.Quân` bỏ nghỉ sáng T6, nghỉ trọn T5 (ngày CM); `TA.Vân` không đổi (chỉ nghỉ T6 = CM tổ Anh). TABN 6A6 → `TA.Vân`, 8A4 → `TA.Đức` đã có sẵn.
+  5. GDĐP: `CN.Châu` dạy 8A10–8A13 (+8A5–8A8, 8A14), `SĐ.Tấn` dạy 8A1–8A4 (trụ sở chính).
+- **Vướng đã xử lý**: `SĐ.Tấn` (nghỉ T3 + trọn T6) sau khi nhận 4 tiết ở trụ sở chính còn đúng 19 tiết / 19 ô → file ghi "không xếp tiết 1 buổi sáng" không thể giữ cùng lúc với nghỉ T6
+  (không tiết 1 chỉ còn 17 ô). Giữ theo quyết định 30/10: nghỉ trọn T6, dạy tiết 1 sáng T4 + T5. Thêm luật cứng "mỗi buổi chỉ một cơ sở" cho `SĐ.Tấn` như `CN.Châu`
+  (`--pure_sess`): cả 4 tiết GDĐP 8A1–8A4 nằm trọn sáng T4; `CN.Châu` còn 1 buổi trụ sở chính (sáng T4). `SĐ.Thảo` vẫn dạy sáng T3 như TKB 4 (21 tiết, không thì một lớp K8 phải học chiều 4 tiết).
+  6A1 chiều T5 4 tiết vì `AN.Phú` chỉ dạy chiều T2 + chiều T5 (6 tiết / 5 ô).
+- **Kết quả ĐÃ GHI 29/11 00:29** (`_lastModified` 1795886965365; sao lưu `scratch/tt7/backup_0l2vcan0xx5_20261129-*_truoc-ghi.json`; kéo lại `after_write.json` khớp, chỉ khác `meta`):
+  1891/1891, `tt7_verify.py` 0 vi phạm, RB Node (`rb_check.js`) 0, 0 trùng giờ, 0 buổi lớp 1 tiết, 0 trống ≥2, GV ≤8 tiết/ngày. Mọi GV 605 buổi / 1 buổi 1 tiết (`GV.KNS 11`) / **7 tiết trống**;
+  GV trường 579 buổi / 7 trống (TKB 4: 581 / 13 với 1870 tiết). Đổi 1276/1891 ô so với TKB 4. File nhập tay dự phòng: `Downloads/0l2vcan0xx5_TKB5_CuChi2.cherry`.
+- **Quy trình** (CP-SAT toàn trường từ lưới TKB 4 không ra lời giải trong 240 s): `--soft_demand 1000 --zero_soft` (thiếu tiết có phạt) → `lns_fix.py` (vùng = lớp thiếu + lớp của GV đó, 60–75 s)
+  tới 0 tiết thiếu → toàn trường 480 s với mục tiêu đầy đủ (trống 51 → 19) → `lns_gap.py` 3 lượt (22 + 24 + 16 vùng × 70–75 s, `--day2_hard`). Công cụ `scratch/tt7/`:
+  `tt7_prep.py`, `tt7_model.py` (thêm `--soft_off`, `--pure_sess`, `--tsc_gom`, `--zero_soft`), `lns_fix.py`, `lns_gap.py`, `tt7_verify.py`, `tt7_report.py`, `tt7_finalize.py`, `tt7_cherry.py`, `tt7_apply.py` (so băm `tkb` + luật với `live0.json` rồi mới ghi).
+- **Chưa áp, chờ trường nói rõ**: file ghi 3 tiết tăng thêm của K9 (Văn/Toán/Anh) là "tiết buổi 2" — chưa ép phải nằm buổi chiều (7 lớp K9 có môn không có tiết chiều, TKB 4 là 10 lớp).
+- **Điều tra mở (không do phiên này, phiên chỉ sửa file này)**: `python run_tests.py` 29/11 báo 6 test `[MOI HONG]` nhóm js-e2e (`planner_constraint_audit_stale_class`, `planner_fixed_chao_co_survives_load`,
+  `planner_ghep_stale_pin`, `planner_lesson_block_impossible_min`, `planner_lesson_block_standard_periods`, `planner_teacher_code_nfc`). Nguyên nhân đã thấy ở 1 test: cây làm việc đang để
+  `web/pages/phanmon.js` xuống dòng CRLF (17042 dòng), còn test cắt hàm bằng chuỗi `"\n}\n"` → "khong thay ket thuc ham". Chưa sửa, chưa ghi lại mốc `docs/test-baseline.json`.
+
 ## 2026-11-25 THCS Quang Trung TKB 6 (sid obo2ow4q6d6) lượt 2 — KNS 3/STEM 3 không còn buổi 1 tiết (8 lớp) — ĐÃ GHI vào kho
 
 - Trường phản hồi bản 23/11 (mục dưới): "STEM 3, KNS 3 tiết lẻ 1 buổi 1 tiết GV không thể đi được". Chủ dự án: "đưa các tiết bên các GV khác cho họ để lấp".
