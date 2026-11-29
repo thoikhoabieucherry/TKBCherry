@@ -9,6 +9,20 @@
 > - [`2026-07-28 – 2026-08-09`](archive/PROJECT_HANDOFF_2026-07-28_2026-08-09.md)
 > Chính sách: đầu mỗi tháng, chuyển các mục của tháng trước vào `docs/archive/`.
 
+## 2026-11-29 `dtv4bw29lc3` THCS NGUYỄN HUỆ TKB 3 — SỬA TRỢ GIẢNG AVGT (GV DẠY TATC CỦA LỚP), ĐÃ GHI LẠI
+
+- **Chủ dự án** (kèm hình trường tô đỏ ở `phancong/thcs nguyen hue/moi/*.jpg`): "GV nào dạy TATC lớp nào thì dạy GTTA lớp đó mà". Tức trợ giảng AVGT đúng là cột **PCCM**
+  ("TCTA & GTTA <lớp>"): Dung 8A2/8A3/9A4, M.Chi 6A3/9A3, N.Điệp 6A2/9A1/9A2, K.Cương 6A1/6A4, Q.Minh 7A3/7A4/8A1, Uyên 7A1/7A2 — y như TKB 2; 8A4–8A6, 9A5–9A8 chỉ trung tâm.
+  **Bản 24/11 lấy cột Nguyện vọng là SAI** (lỗi diễn giải của Claude; nút "Đúng, giữ vậy" hôm 24/11 không còn giá trị). Dòng "TRỢ GIẢNG AVGT …" ở cột Nguyện vọng không dùng.
+- **Kho sống lúc nhận** = đúng bản ghi 24/11 (chỉ khác `meta.scheduleSid` app tự chuẩn hoá). Sau khi đổi GV: 15 ô trùng giờ + 5 buổi 1 tiết.
+- **Cách** (`scratch/nguyenhue3/`): `nh3_build.py` đọc trợ giảng từ `new_pccm.json["gtta_pccm"]` (env `NH3_TRO`), `nh3_lns.py` thêm phạt ô đổi so với lưới tham chiếu (`NH3_REF`, `NH3_WCHG`)
+  và ô mềm riêng cho thầy Minh chiều T6; `repair_seq.py` gỡ trùng giờ bằng 3 bước mở 5–7 lớp quanh tiết trùng (99 ô đổi). Mở cả trường một bước thì hỏng (433 ô đổi, 317 buổi) — đã bỏ.
+  LNS với `NH3_WCHG=8` kẹt ở 287 buổi / 42 trống → hạ còn 2 (TKB 3 chưa áp dụng, ưu tiên chất lượng), 4 vòng × 5 phút, vòng vét cuối 137 bước không nhận thêm.
+- **Kết quả đã ghi 29/11 ~18:25** (`store4_final.json`, mốc 1795951533987; sao lưu `backup_dtv4bw29lc3_20261129-*_truoc-ghi.json`; kéo lại live = đúng bản dựng): 786/786, verify 0, RB 0,
+  **282 buổi GV · 0 buổi 1 tiết · 0 trống ≥2 · trống 1 = 35** (bản 24/11: 281 / 30); chỉ `AV.NĐiệp` có 2 tiết trống; khác bản 24/11 ở 107/786 ô. Không ai dạy ngày nghỉ, kể cả
+  `AV.Minh` (30 tiết dồn T2–T5, 8 tiết thứ 2 và thứ 3, nghỉ trọn thứ 6) và Tin (trọn thứ 3). Người trung tâm KNS/STEM của vài lớp đổi trong cùng hãng.
+- Các điểm khác của mục 24/11 bên dưới giữ nguyên (Toán Tuấn↔Ý, Ichi Skill/Stepping Stone, ngày nghỉ theo sheet NGUYEN VONG, luật Lộc thứ 4…). Test không chạy (chỉ dữ liệu trường + docs).
+
 ## 2026-11-28/29 THCS Củ Chi 2 TKB 5 (sid 0l2vcan0xx5, áp dụng 30/11) — KNS trung tâm cho 21 lớp phân hiệu, xếp lại toàn trường — ĐÃ GHI vào kho
 
 - **Chủ dự án**: xếp TKB 5 theo `phancong/thitran/moi 3` (`LUU Y GV 30.11.xlsx` = ghi chú GV cột K chữ đỏ, không có cột phân công; `PHAN PHOI TIET … (30.11).xls`)
@@ -75,7 +89,7 @@
   **281 buổi GV · 0 buổi 1 tiết · 0 trống ≥2 · trống 1 = 30** (GV trường 27, trung tâm 3; không ai quá 1 tiết trống), không ai dạy vào ngày nghỉ. TKB 2 đo cùng bộ đếm: 281 buổi / 27 trống
   nhưng vi phạm luật mới (Lộc dạy thứ 5 + tiết 1, HT 2 tiết không liền, Minh chiều T6, Tin chiều T3). GDTC cùng lúc 3 lớp ở 4 ô (file ghi 2 sân nhưng cũng ghi "không xếp 4 lớp" → giữ ≤3 như 23/09).
   Phương án thay thế trên đĩa: `store3_t1.json` (thầy Dũng dạy 2 tiết IC3 chiều T3 → 280 buổi / 25 trống).
-- **Chủ dự án xác nhận 24/11** ("Đúng, giữ vậy"): trợ giảng AVGT theo cột Nguyện vọng — 7A4/9A4 không có trợ giảng, Minh nhận lại 8A4 (thay lời 21/09).
+- **ĐÃ BỊ THAY 29/11 — xem mục 29/11 ở trên: trợ giảng đúng là GV dạy TATC của lớp (cột PCCM).** Ghi chú cũ: chủ dự án xác nhận 24/11 ("Đúng, giữ vậy"): trợ giảng AVGT theo cột Nguyện vọng — 7A4/9A4 không có trợ giảng, Minh nhận lại 8A4 (thay lời 21/09).
   **Còn là diễn giải của Claude, chưa ai xác nhận** (đã báo trong phiên): MT/Nhạc đổi nghỉ sang thứ 5; `TO.Ý` còn giữ "trống tiết 1 sáng"; GDTC ≤3 lớp cùng lúc dù file ghi 2 sân.
   Lịch mới khác TKB 2 ở 677/786 ô (không ràng giữ vị trí cũ). Phòng Tin 1 / phòng STEM 1 trong sheet điều kiện KHÔNG ràng (STEM 22 lớp chỉ có 17 ô chiều; Tin/IC3 vẫn 14 ô có 2 lớp cùng lúc như TKB 2).
   Luật Lộc thứ 4, HT–Trâm, hậu tố ngoài NT, ≤3 sân không biểu diễn được trong Yêu cầu của app → bấm Cherry/Tối ưu trên kho này có thể phá; sửa thì chạy lại `nh3_lns.py`.
