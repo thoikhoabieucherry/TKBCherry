@@ -9,6 +9,19 @@
 > - [`2026-07-28 – 2026-08-09`](archive/PROJECT_HANDOFF_2026-07-28_2026-08-09.md)
 > Chính sách: đầu mỗi tháng, chuyển các mục của tháng trước vào `docs/archive/`.
 
+## 2026-11-29 (tối) `dtv4bw29lc3` THCS NGUYỄN HUỆ TKB 3 — ANH/TATC/AVGT VÀ LSĐL 1/LSĐL 2 KHÔNG CHUNG BUỔI, ĐÃ GHI LẠI
+
+- **Chủ dự án**: "các tiết ngoại ngữ như anh, tatc, avgt ko được xếp chung buổi với nhau, các tiết lsdl1 và lsdl 2 cũng ko được xếp chung buổi".
+  Hiểu theo từng lớp, từng buổi: tối đa 1 môn trong {Anh, TATC, AVGT} và tối đa 1 môn trong {LSĐL 1, LSĐL 2}. Bản ghi 18:25 vi phạm 14 + 4 buổi.
+- **Ghi vào Yêu cầu của app** (Môn học không cùng buổi): `tkbConstraints.subjectNoSameSession.byClass[lopId].sameSession.groups = {"1": ["Anh","TATC","AVGT"], "2": ["LSĐL 1","LSĐL 2"]}`
+  cho cả 22 lớp (lớp không có TATC: nhóm 1 = Anh + AVGT). Đã kiểm `tkb-constraints.js` thật: trên lưới cũ báo đúng 18 buổi (56 thông báo); trên lưới mới RB 0.
+  **Engine v3 (Cherry/Tối ưu) KHÔNG đọc luật này** (chỉ `tkb_new/adapter.py` đọc) → bấm Cherry trên kho này có thể phá lại.
+- **Cách** (`scratch/nguyenhue3/`): `nh3_lns.py` thêm ràng cứng trong vùng (`B.NO_SAME_SESSION`) + đếm `nss` toàn cục (phạt 2000); `nh3_build.py` ghi luật vào kho; `nh3_verify.py` kiểm cả lưới
+  lẫn việc kho có đủ nhóm; `repair_nss.py` gỡ 18 buổi trong 6 bước (vùng 6 lớp quanh lớp vi phạm). Sau đó LNS: phạt ô đổi 2 → 286 buổi / 35 trống; bỏ phạt + `run_rounds2.sh` (vùng 6/9/12 lớp, 5 vòng × 6 phút) → 278 / 24.
+- **Kết quả đã ghi ~20:30** (`store5_final.json`, mốc 1795958895662; sao lưu `backup_dtv4bw29lc3_20261129-*_truoc-ghi.json`; kéo lại live = đúng bản dựng): 786/786, verify 0, RB 0,
+  **278 buổi GV · 0 buổi 1 tiết · 0 trống ≥2 · trống 1 = 24** (không ai quá 1 tiết trống; bản 18:25: 282 / 35). Trợ giảng AVGT vẫn = GV dạy TATC của lớp. Khác bản 18:25 ở 499/786 ô.
+  Gela dạy cả 6 lớp AVGT khối 8 (9 tiết) nên `Gela2` bị bỏ khỏi danh sách GV (file PCCM cũng chỉ ghi "Gela: Khối 8"). Test không chạy (chỉ dữ liệu trường + docs).
+
 ## 2026-11-29 `dtv4bw29lc3` THCS NGUYỄN HUỆ TKB 3 — SỬA TRỢ GIẢNG AVGT (GV DẠY TATC CỦA LỚP), ĐÃ GHI LẠI
 
 - **Chủ dự án** (kèm hình trường tô đỏ ở `phancong/thcs nguyen hue/moi/*.jpg`): "GV nào dạy TATC lớp nào thì dạy GTTA lớp đó mà". Tức trợ giảng AVGT đúng là cột **PCCM**
