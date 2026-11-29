@@ -9,6 +9,16 @@
 > - [`2026-07-28 – 2026-08-09`](archive/PROJECT_HANDOFF_2026-07-28_2026-08-09.md)
 > Chính sách: đầu mỗi tháng, chuyển các mục của tháng trước vào `docs/archive/`.
 
+## 2026-11-29 (22:10) `dtv4bw29lc3` THCS NGUYỄN HUỆ TKB 3 — TÚ / THANH HƯNG / HÂN NGHỈ SÁNG THỨ SÁU, ĐÃ GHI LẠI
+
+- **Chủ dự án**: "nếu được cho thầy Tú (Nhạc), thầy Thanh Hưng (Mĩ thuật) và cô Hân (Mĩ thuật) nghỉ sáng thứ Sáu. Còn ko thì ưu tiên cho cô Hân thôi."
+  → **cả ba được**. Ghi vào kho `fixedOff.teacher` `AN.Tú` / `MT.Hưng` / `MT.Hân` ô `thu6|sang|0..4` (cộng với nghỉ trọn thứ 5 có sẵn); trong `nh3_build.py` là `FRI_AM_OFF` (env `NH3_FRI_AM_OFF`).
+- Kho sống lúc nhận = đúng bản ~20:30 (chỉ khác `meta`). Bản đó có 8 tiết vi phạm (T.Hưng 4, Hân 4; Tú đã trống sáng T6). `nh3_lns.py` thêm đếm `off` (tiết rơi vào ô nghỉ GV, phạt 5000);
+  `repair_nss.py` gỡ cả `nss` + `off` (3 bước), rồi 2 vòng LNS phạt ô đổi 2 so với bản ~20:30.
+- **Kết quả đã ghi ~22:10** (`store6_final.json`, mốc 1795964746155; sao lưu `backup_dtv4bw29lc3_20261129-22*_truoc-ghi.json`; kéo lại live = đúng bản dựng): 786/786, verify 0, RB 0,
+  **278 buổi · 0 buổi 1 tiết · 0 trống ≥2 · trống 1 = 24** (y bản ~20:30; `CN.Trâm` 2 tiết trống, còn lại ≤1); khác bản ~20:30 ở 51/786 ô. Luật không chung buổi + trợ giảng = GV TATC giữ nguyên.
+  Người trung tâm KNS/STEM/AVGT ở 14 dòng phân công đổi trong cùng hãng; `Gela2` lại có tiết (AVGT khối 8 chia Gela/Gela2) nên trở lại danh sách GV.
+
 ## 2026-11-29 (tối) `dtv4bw29lc3` THCS NGUYỄN HUỆ TKB 3 — ANH/TATC/AVGT VÀ LSĐL 1/LSĐL 2 KHÔNG CHUNG BUỔI, ĐÃ GHI LẠI
 
 - **Chủ dự án**: "các tiết ngoại ngữ như anh, tatc, avgt ko được xếp chung buổi với nhau, các tiết lsdl1 và lsdl 2 cũng ko được xếp chung buổi".
