@@ -22,6 +22,8 @@
   Ngoại lệ giữ như TKB 4: TN.Tuấn HĐTN ghim 8A8 chiều T2.
 - Bài học: app khi lưu tự XOÁ ô nằm trên `fixedOff.class`/`tkbUserOff` — GDTC 9A13 chiều T5 t4 bị mất 1 tiết; đã vá (bỏ dấu
   nghỉ, ghi lại). Sau mỗi lần ghi phải tải kho về chạy verify. Sao lưu localStorage QuotaExceeded → bản trước ở `scratch/pvh5/web0.json`.
+- **Tối ưu thêm (01/12 tối)** theo yêu cầu chủ dự án: `solve_pvh.py 2400 --w 16 --wmove 1 --nosingle --hint web_tkb_W.json` (W = kho sau lượt 1)
+  → 378 buổi, **26 tiết trống**, 0 buổi 1 tiết, 0 lỗi verify; ghi thêm 298 ô, `_updatedAt` 1796138229059, hash tkb 2563989970 (tải lại khớp).
 
 ## 2026-11-29 (22:10) `dtv4bw29lc3` THCS NGUYỄN HUỆ TKB 3 — TÚ / THANH HƯNG / HÂN NGHỈ SÁNG THỨ SÁU, ĐÃ GHI LẠI
 
