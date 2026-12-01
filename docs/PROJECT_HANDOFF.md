@@ -24,6 +24,10 @@
   nghỉ, ghi lại). Sau mỗi lần ghi phải tải kho về chạy verify. Sao lưu localStorage QuotaExceeded → bản trước ở `scratch/pvh5/web0.json`.
 - **Tối ưu thêm (01/12 tối)** theo yêu cầu chủ dự án: `solve_pvh.py 2400 --w 16 --wmove 1 --nosingle --hint web_tkb_W.json` (W = kho sau lượt 1)
   → 378 buổi, **26 tiết trống**, 0 buổi 1 tiết, 0 lỗi verify; ghi thêm 298 ô, `_updatedAt` 1796138229059, hash tkb 2563989970 (tải lại khớp).
+- **Sửa 2 tiết trống/buổi (01/12 khuya)**: VA.Đức sáng T5 dạy t1,t3,t5 (2 tiết trống không liền) — solver cũ chỉ cấm trống 2 LIỀN.
+  Thêm `--maxgap1` vào `solve_pvh.py` (mỗi buổi GV ≤1 tiết trống) + verify đếm "buoi >=2 tiet trong". Giải lại toàn trường với maxgap1
+  ra xấu hơn (32 trống, 7 GV tăng buổi) → bỏ; sửa cục bộ: `--in cur3.json` (tkb = kho web) `--wmove 20 --maxgap1 --nosingle` 600 s → đổi 6 ô.
+  Đã ghi: 379 buổi, 28 tiết trống, 0 buổi ≥2 tiết trống, 0 buổi 1 tiết; `_updatedAt` 1796142677405, hash tkb 77860210.
 
 ## 2026-11-29 (22:10) `dtv4bw29lc3` THCS NGUYỄN HUỆ TKB 3 — TÚ / THANH HƯNG / HÂN NGHỈ SÁNG THỨ SÁU, ĐÃ GHI LẠI
 
