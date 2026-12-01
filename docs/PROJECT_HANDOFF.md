@@ -9,6 +9,20 @@
 > - [`2026-07-28 – 2026-08-09`](archive/PROJECT_HANDOFF_2026-07-28_2026-08-09.md)
 > Chính sách: đầu mỗi tháng, chuyển các mục của tháng trước vào `docs/archive/`.
 
+## 2026-12-01 THCS Phạm Văn Hai TKB 5 (sid ry7gvvz7vk5) — "YÊU CẦU XẾP TKB LẦN 5 (áp dụng 07/12/2026)" — ĐÃ GHI vào kho
+
+- Nguồn: `Documents/Codex/phancong/phamvanhai/07.12.2026_ YÊU CẦU XẾP TKB.docx`. Kho ban đầu = TKB 4 (hash tkb 374824338).
+- Áp (`scratch/pvh5/prep5.py` → `cur.json`, `req5.json`): VA.Đức nghỉ T7; TO.Thinh nghỉ T5; CN.Được nghỉ → CN.Vân dạy cả khối 8
+  + 9A7→9A13 (chủ dự án chốt 01/12: "9/7 9/12" = 9A7→9A12 và **9A13 vẫn cô Vân**); GDĐP 9A4→9A6 → TN.Mai (Đậu Thị Mai);
+  9A1/9A2 sáng T7 chỉ 2 tiết (khoá t3–5 sáng T7, mở tiết 5 sáng 3 ngày đang khoá).
+- Giải `solve_pvh.py 1500 --w 14 --in cur.json --gdtc-cap 4 --wmove 2 --nosingle --hint web_tkb_A.json --capsess web_tkb_0.json --out _B`.
+  Thử chặn TN.An ≤5 buổi → INFEASIBLE, nên chấp nhận An 5→6.
+- Kết quả đã ghi (655 ô, `_updatedAt` 1796131730632): 0 lỗi `verify_pvh.py`, 380 buổi (cũ 385), 30 tiết trống (cũ 20),
+  0 buổi 1 tiết, 0 trống 2 liền. GV tăng buổi: CN.Vân 5→7, TN.Mai 4→5 (nhận thêm lớp), TN.An 5→6 (bắt buộc).
+  Ngoại lệ giữ như TKB 4: TN.Tuấn HĐTN ghim 8A8 chiều T2.
+- Bài học: app khi lưu tự XOÁ ô nằm trên `fixedOff.class`/`tkbUserOff` — GDTC 9A13 chiều T5 t4 bị mất 1 tiết; đã vá (bỏ dấu
+  nghỉ, ghi lại). Sau mỗi lần ghi phải tải kho về chạy verify. Sao lưu localStorage QuotaExceeded → bản trước ở `scratch/pvh5/web0.json`.
+
 ## 2026-11-29 (22:10) `dtv4bw29lc3` THCS NGUYỄN HUỆ TKB 3 — TÚ / THANH HƯNG / HÂN NGHỈ SÁNG THỨ SÁU, ĐÃ GHI LẠI
 
 - **Chủ dự án**: "nếu được cho thầy Tú (Nhạc), thầy Thanh Hưng (Mĩ thuật) và cô Hân (Mĩ thuật) nghỉ sáng thứ Sáu. Còn ko thì ưu tiên cho cô Hân thôi."
