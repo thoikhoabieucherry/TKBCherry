@@ -26,6 +26,24 @@
 - **Bàn giao**: `phancong/annhontay/moi/6c5p6ewusv3_PCCM_lan3.cherry` (meta.scheduleSid đã đổi sang v3) để chủ dự án nhập bằng nút File .cherry —
   nhập = THAY TOÀN BỘ kho v3; nếu kho v3 đã sửa khác TKB 2 thì phải xuất kho v3 ra và chạy lại `change3.py` trên đó.
 
+## 2026-12-05 THCS Hòa Phú (sid wj2ny4ilyp2, áp dụng 07/12/2026) — PCCM mới, xếp lại toàn trường — CHƯA GHI vào kho (chờ nhập)
+
+- **Chủ dự án**: "xem `phancong/hoaphu/moi` và xếp tối ưu cho sid=wj2ny4ilyp2, lưu ý các quy tắc cũ". Nguồn: `2627- PCCM HKI- HoaPhu_5.xlsx`
+  (sheet M3 = ma trận phân công như lần trước; sheet PCCM_261207 chỉ đối chiếu). Lần trước (TKB 3, sid `wj2ny4ilyp1`, 05–06/11) chưa có mục handoff;
+  công cụ + kho đã ghi ở `scratch/hoaphu/` (`hp_build.py`, `hp_cpsat.py`, `hp_verify.py`, kho đã ghi `sent_g3b.json`).
+- **Luật cũ giữ nguyên** (đọc từ `sent_g3b.json`): ô nghỉ lớp (K6–8 học sáng T2–T6 4 tiết + chiều T2–T4 3 tiết; K9 chiều T2 3, T3 3, T4 2, T5 2), ô nghỉ GV =
+  ngày SHCM theo tổ (khớp cột SHCM của file mới), HĐTN_SHTT ghim T2 sáng tiết 1, 1 buổi/ngày cho môn ≥2 tiết, ≥1 tiết đôi Văn/Toán/Anh/LSĐL/KHTN,
+  Tin + Nhạc 1 lớp/tiết toàn trường, GV ≤8 tiết/ngày (trừ GV chỉ MT/Nhạc/CN), Tin khối 6 ghim 7 ô như cũ (33 ô ghim tổng).
+- **Khác lần trước** (chỉ 5 ô PCCM): Toán 9B1, 9B2 `Lâm`→`Bạo`; Toán 9B3 `Lâm`→`Diễm`; HĐTN_SHTT + HĐTN_CĐ 9B1 `Lâm`→`Tâm` (Lâm không còn tiết;
+  sheet PCCM_261207 dòng Lâm vẫn ghi 9b1–9b3 nhưng M3 + dòng Bạo/Diễm/Tâm khớp nhau → theo M3). `Tâm` thêm luật ≤8 tiết/ngày.
+- **Vướng**: `Bạo` 24 tiết + nghỉ trọn T3 (SHCM Toán) → chỉ còn 23 ô → INFEASIBLE. Theo tiền lệ `Lý`/`Thuy` (LSĐL, 24/21 tiết, chỉ nghỉ sáng T3):
+  **Bạo chỉ nghỉ sáng thứ Ba** (Claude tự quyết theo tiền lệ, chưa ai xác nhận).
+- **Cách** (`scratch/hoaphu5/`): `prep.py` (kho 06/11 + `new_pccm.json` → `base.json`, mồi `hint.json`), `../hoaphu/hp_cpsat.py base.json g1.json --tl 1500 --workers 14 --hint hint.json`,
+  `finalize.py g1.json store1.json`, `to_cherry.py`. Máy Mac không có ortools → venv tạm trong scratchpad (`pip install ortools openpyxl`); không có node → chưa chạy RB `tkb-constraints.js`.
+- **Kết quả** (`store1.json`): 761/761, `hp_verify.py` 0 vi phạm, **230 buổi GV · 0 buổi 1 tiết · 9 trống 1 · 0 trống ≥2** (lần trước 238 / 12), không GV nào >1 tiết trống; khác lịch cũ 613/761 ô.
+- **Chưa ghi lên máy chủ**: phiên không có Claude in Chrome và không được SSH → không đọc được kho sống `wj2ny4ilyp2` (có thể trường đã sửa sau khi tạo bản).
+  File nhập tay: `~/Downloads/wj2ny4ilyp2_HoaPhu_PCCM_07-12.cherry` (nhập = THAY toàn bộ kho). Ghi xong cần tải kho về chạy lại `hp_verify.py`. Test không chạy (chỉ dữ liệu trường + docs).
+
 ## 2026-12-01 THCS Phạm Văn Hai TKB 5 (sid ry7gvvz7vk5) — "YÊU CẦU XẾP TKB LẦN 5 (áp dụng 07/12/2026)" — ĐÃ GHI vào kho
 
 - Nguồn: `Documents/Codex/phancong/phamvanhai/07.12.2026_ YÊU CẦU XẾP TKB.docx`. Kho ban đầu = TKB 4 (hash tkb 374824338).
