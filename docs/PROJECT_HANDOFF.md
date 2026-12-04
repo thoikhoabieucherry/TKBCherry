@@ -26,7 +26,7 @@
 - **Bàn giao**: `phancong/annhontay/moi/6c5p6ewusv3_PCCM_lan3.cherry` (meta.scheduleSid đã đổi sang v3) để chủ dự án nhập bằng nút File .cherry —
   nhập = THAY TOÀN BỘ kho v3; nếu kho v3 đã sửa khác TKB 2 thì phải xuất kho v3 ra và chạy lại `change3.py` trên đó.
 
-## 2026-12-05 THCS Hòa Phú (sid wj2ny4ilyp2, áp dụng 07/12/2026) — PCCM mới, xếp lại toàn trường — CHƯA GHI vào kho (chờ nhập)
+## 2026-12-05 THCS Hòa Phú (sid wj2ny4ilyp2, áp dụng 07/12/2026) — PCCM mới, xếp lại toàn trường — CHƯA GHI vào kho (chờ nhập), lượt 2 = store2
 
 - **Chủ dự án**: "xem `phancong/hoaphu/moi` và xếp tối ưu cho sid=wj2ny4ilyp2, lưu ý các quy tắc cũ". Nguồn: `2627- PCCM HKI- HoaPhu_5.xlsx`
   (sheet M3 = ma trận phân công như lần trước; sheet PCCM_261207 chỉ đối chiếu). Lần trước (TKB 3, sid `wj2ny4ilyp1`, 05–06/11) chưa có mục handoff;
@@ -41,6 +41,9 @@
 - **Cách** (`scratch/hoaphu5/`): `prep.py` (kho 06/11 + `new_pccm.json` → `base.json`, mồi `hint.json`), `../hoaphu/hp_cpsat.py base.json g1.json --tl 1500 --workers 14 --hint hint.json`,
   `finalize.py g1.json store1.json`, `to_cherry.py`. Máy Mac không có ortools → venv tạm trong scratchpad (`pip install ortools openpyxl`); không có node → chưa chạy RB `tkb-constraints.js`.
 - **Kết quả** (`store1.json`): 761/761, `hp_verify.py` 0 vi phạm, **230 buổi GV · 0 buổi 1 tiết · 9 trống 1 · 0 trống ≥2** (lần trước 238 / 12), không GV nào >1 tiết trống; khác lịch cũ 613/761 ô.
+- **Lượt 2 (05/12)**: trường gửi lại file (tô vàng Tâm/Bạo/Diễm/Lâm ở sheet PCCM_261207 cho khớp M3; Lâm "Nghỉ bệnh từ 07/12/2026"). M3 KHÔNG đổi so với lượt 1.
+  Đối chiếu tổng tiết GV hai sheet: khớp, trừ P.Thanh/Thi/Hiển/Th.Phong (dạy thêm điểm trường khác, đã có ô nghỉ). Tối ưu thêm `hp_cpsat.py base.json g2.json --tl 2100 --hint g1.json
+  --plan busy:0.4,spread:0.1,gap1:0.4,freeday:0.05` → `store2.json`: 0 vi phạm, **227 buổi · 0 buổi 1 tiết · 8 trống 1 · 0 trống ≥2**, 34 ngày GV nghỉ trọn. File `.cherry` đã thay bằng bản này.
 - **Chưa ghi lên máy chủ**: phiên không có Claude in Chrome và không được SSH → không đọc được kho sống `wj2ny4ilyp2` (có thể trường đã sửa sau khi tạo bản).
   File nhập tay: `~/Downloads/wj2ny4ilyp2_HoaPhu_PCCM_07-12.cherry` (nhập = THAY toàn bộ kho). Ghi xong cần tải kho về chạy lại `hp_verify.py`. Test không chạy (chỉ dữ liệu trường + docs).
 
