@@ -9,6 +9,23 @@
 > - [`2026-07-28 – 2026-08-09`](archive/PROJECT_HANDOFF_2026-07-28_2026-08-09.md)
 > Chính sách: đầu mỗi tháng, chuyển các mục của tháng trước vào `docs/archive/`.
 
+## 2026-12-04 THCS An Nhơn Tây TKB 3 (sid 6c5p6ewusv3) — PCCM HKI lần 3 (áp dụng 07/12/2026) — ĐÃ XẾP, CHƯA GHI vào kho
+
+- Nguồn: `phancong/annhontay/moi/PCCM HKI LẦN 3.xlsx` (sheet PCCM, BPC = phân công dạng chữ + GVCN + ghi chú, PPGD).
+- **Không đọc được kho v3**: máy Mac không có mật khẩu VPS (DPAPI chỉ trên Windows, VPS nay chỉ nhận khoá SSH), SSH bị bộ kiểm quyền chặn,
+  phiên không có Chrome. Nên **nền = kho TKB 2 bản 18/11** (`scratch/annhontay2/live_after4.json`), giả định TKB 3 là bản sao chưa sửa.
+- Đổi phân công (`scratch/annhontay3/parse3.py` → `pccm3.json`, `change3.py` → `store_rules5.json`), 19 ô: HĐTN chủ đề (TNCĐ) chia lại —
+  `TNHN.Trâm` thôi dạy; lấy theo cột TNHN của sheet PCCM vì BPC ghi lệch (Chuẩn 9a4/9a7); 8A4 thêm TNCĐ cô Phưởng (GVCN Đào còn 2 tiết TNHN);
+  GDĐP 6A7 → `GDĐP.Trung`, 9A2 → `GDCD.Mai`; TIN 7A6 → `TIN.An`; TA 8A7 → `TA.Đào`; MT 9A7 → `MT.Thắng`. BPC ghi "CN 6a8" (không có lớp) — bỏ qua.
+- Luật mới so với lần 2: `MT.Quyên` nghỉ thứ 2 (ghi `fixedOff`); `AN.Thảo` phải có tiết sáng T2 (cờ `--need` trong `ant_model.py`, KHÔNG có trong
+  Yêu cầu của app). Giữ: Trân không tiết 1 sáng + nghỉ sáng T5 (15/11), Thủy chỉ chiều T2–T4, 3 CBQL khác ngày gọn 1 buổi, Hà không trống sáng,
+  tiết đôi 1-2/3-4 + ≤3 tiết/ngày, KNS/STEM tiết 2-3 chiều T2 (ngoại lệ ghim sẵn 6A1 KNS t3 + STEM t4), 21 ô TABN y TKB 2.
+- Giải: `ant_model.py` 600 s (319/1/18/0) → LNS k6 → LNS k8 60 vòng → `w3_grid.json`. Kết quả `store_final5.json`: 986/986 tiết, verify 0, `check3.py` 0 lỗi
+  (trừ ngoại lệ 6A1), GV trường **310 buổi · 1 buổi 1 tiết · 15 trống 1 · 0 trống 2** (TKB 2: 312/1/22/0), 170 ô ghim giữ. Đổi 468 ô so với TKB 2.
+  `rb_check.js` không chạy (máy Mac không có node).
+- **Bàn giao**: `phancong/annhontay/moi/6c5p6ewusv3_PCCM_lan3.cherry` (meta.scheduleSid đã đổi sang v3) để chủ dự án nhập bằng nút File .cherry —
+  nhập = THAY TOÀN BỘ kho v3; nếu kho v3 đã sửa khác TKB 2 thì phải xuất kho v3 ra và chạy lại `change3.py` trên đó.
+
 ## 2026-12-01 THCS Phạm Văn Hai TKB 5 (sid ry7gvvz7vk5) — "YÊU CẦU XẾP TKB LẦN 5 (áp dụng 07/12/2026)" — ĐÃ GHI vào kho
 
 - Nguồn: `Documents/Codex/phancong/phamvanhai/07.12.2026_ YÊU CẦU XẾP TKB.docx`. Kho ban đầu = TKB 4 (hash tkb 374824338).
