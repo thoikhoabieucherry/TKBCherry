@@ -9,6 +9,26 @@
 > - [`2026-07-28 – 2026-08-09`](archive/PROJECT_HANDOFF_2026-07-28_2026-08-09.md)
 > Chính sách: đầu mỗi tháng, chuyển các mục của tháng trước vào `docs/archive/`.
 
+## 2026-12-05 THCS Tân Phú Trung TKB 6 (sid af5ldw7i8y6) — PCCM HKI cập nhật 05/12, xếp lại toàn trường — CHƯA GHI vào kho (chờ nhập .cherry)
+
+- **Chủ dự án**: "xem các sheet từng môn (không dùng sheet tổng) của `Downloads/PCCM_HKI_2026-2027_cap_nhat-2-2.xlsx`, xếp TKB sid af5ldw7i8y6, chỉ đổi phân công, giữ nguyên tắc cũ".
+  (Các mục 12–13/11 bên dưới ghi nhầm tên trường là "THCS Củ Chi" — sid `af5ldw7i8y*` là Tân Phú Trung.)
+- **Nền** = `scratch/af5ldw/cur_web7.json` (kho 13/11, lưới = `web_tkb_K`) — phiên Mac không có Chrome/SSH nên không đọc được kho sống.
+- **Đọc file** (`scratch/af5ldw_pccm1205/parse.py`): 11 sheet môn, cột "LỚP DẠY" dạng chữ ("CN 8 từ 8a11 → 8a18", "9a10,11,12,13", "MT khối 8", TS10 theo môn của sheet).
+  Sheet "HĐTN - GDĐP" (theo Word) chỉ dùng đối chiếu; lệch nhiều chỗ với sheet môn → theo sheet môn. Chủ dự án sửa file giữa chừng (GDĐP 9A2 → Thuận, 9A5 Liên → Phượng).
+- **Chủ dự án chốt**: HĐTN 8A4 = TD.Tiền (CN sheet ghi cả Liên); GDĐP 9A16 = CN.Liên (LS ĐL ghi cả Kiều); **Toán 6A5 = PHT.Tín** (sheet Toán thiếu lớp);
+  **HĐTN 6A15 = PHT.Định**; **GDĐP 8A12 = TN.Nữ**. Tổng 106 ô PCCM đổi (`changes_final.json`; phần lớn GDĐP/HĐTN; GDTC bỏ TD.Bảo, Kiệt 6A1–6A3; Toán 6A7↔6A9 Hương/Xuân…).
+- **Bỏ ÔnTSAnh khối 9** (yêu cầu chủ dự án): xoá 40 ô, khoá ô (fixedOff.class + tkbUserOff), xoá khoá pccm/tkbLessonTeachers/Rooms và dòng `mon` M101; ÔnTSVăn/Toán giữ.
+- **Vướng → gỡ (đã hỏi chủ dự án)**: T.Xuân 20 tiết sáng / 18 ô (nghỉ trọn T3, sáng T2 t1–2 ghim SHL) → **bỏ nghỉ sáng T3**; CN.Phượng 16 tiết sáng / 15 ô → **bỏ nghỉ sáng T6**.
+  Tự xử lý theo luật sẵn có: Định + Thủy bỏ nghỉ T2 sáng t1–2 (SHL lớp mình), Định maxSessions 1 → 2; thả ghim GDTC 11 lớp đổi GV (xếp lại trái buổi, khối 2 tiết, sân ≤8/tiết, Đ1 ≤7, Đ2 ≤2),
+  GDĐP 8A13 (A.Khánh nghỉ sáng T6), tiết HĐTN thứ 3 của 9A10 (Ti.Dương nghỉ chiều T5 t5).
+- **Giải**: `solve_cc.py` (bản sao + `--in`, `--unpin`, trần sân GDTC) `1800 --in cur2.json --rooms --wmove 0 --w 14 --wsingle 200 --cap "T.Trung=8,A.Dung=8,TD.Quí=9,TD.Tiền=9" --nosingle --single-ok … --release <GDTC> --unpin "9A10|HĐTN|thu5|chieu|4"`
+  → C, rồi `--hint web_tkb_C.json` → **D**. Tìm nguyên nhân INFEASIBLE: tách nhóm ô PCCM (`mksub.py`), core giả định của CP-SAT trả rỗng (không dùng được).
+- **Kết quả** (`store_D.json`, `verify.py` độc lập): 2341 tiết, 0 trùng giờ, 0 dạy ô nghỉ, đủ tiết lớp-môn, 0 tách môn trong buổi, 0 buổi ≥2 tiết trống;
+  GV **695 buổi · 30 tiết trống · 12 buổi 1 tiết** (Nhạc.Dương ×4 + PHT.Định bắt buộc), ngày >8 tiết chỉ Nhạc (ghim). TKB 13/11: 708/24/8 với PCCM cũ. Đổi 1322 ô.
+- **Bàn giao**: `~/Downloads/af5ldw7i8y6_TanPhuTrung_PCCM_05-12.cherry` — chủ dự án tự nhập (nút File .cherry = THAY toàn bộ kho); nếu kho sống đã sửa sau 13/11 thì phải xuất kho sống và chạy lại `prep.py`/`prep2.py` trên đó.
+  Ghi xong nên tải kho về chạy `verify.py`. Test không chạy (chỉ dữ liệu trường + docs).
+
 ## 2026-12-04 THCS An Nhơn Tây TKB 3 (sid 6c5p6ewusv3) — PCCM HKI lần 3 (áp dụng 07/12/2026) — ĐÃ XẾP, CHƯA GHI vào kho
 
 - Nguồn: `phancong/annhontay/moi/PCCM HKI LẦN 3.xlsx` (sheet PCCM, BPC = phân công dạng chữ + GVCN + ghi chú, PPGD).
