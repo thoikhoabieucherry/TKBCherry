@@ -25,7 +25,15 @@
 - **Giải**: `solve_cc.py` (bản sao + `--in`, `--unpin`, trần sân GDTC) `1800 --in cur2.json --rooms --wmove 0 --w 14 --wsingle 200 --cap "T.Trung=8,A.Dung=8,TD.Quí=9,TD.Tiền=9" --nosingle --single-ok … --release <GDTC> --unpin "9A10|HĐTN|thu5|chieu|4"`
   → C, rồi `--hint web_tkb_C.json` → **D**. Tìm nguyên nhân INFEASIBLE: tách nhóm ô PCCM (`mksub.py`), core giả định của CP-SAT trả rỗng (không dùng được).
 - **Kết quả** (`store_D.json`, `verify.py` độc lập): 2341 tiết, 0 trùng giờ, 0 dạy ô nghỉ, đủ tiết lớp-môn, 0 tách môn trong buổi, 0 buổi ≥2 tiết trống;
-  GV **695 buổi · 30 tiết trống · 12 buổi 1 tiết** (Nhạc.Dương ×4 + PHT.Định bắt buộc), ngày >8 tiết chỉ Nhạc (ghim). TKB 13/11: 708/24/8 với PCCM cũ. Đổi 1322 ô.
+  GV **695 buổi · 30 tiết trống · 12 buổi 1 tiết** (Nhạc.Dương ×4 + PHT.Định bắt buộc), ngày >8 tiết chỉ Nhạc (ghim). TKB 13/11: 708/24/8 với PCCM cũ. Đổi 1322 ô. (Đã thay bằng bản J — xem lượt 2.)
+- **Lượt 2 (05/12 chiều)** — chủ dự án: "cô Mạch Thị Tú thứ 2 có tiết GDĐP, đổi với 1 tiết Văn; buổi ít tiết (trái buổi) học ở Địa điểm 2 (Tin ngoại lệ);
+  GV di chuyển 2 cơ sở phải có tiết trống hoặc đổi trong giờ ra chơi 2-3". **Luật địa điểm mới** (chỉ có trong mô hình local, chưa có trong Yêu cầu của app):
+  tiết buổi chính = địa điểm lớp, tiết buổi trái = Địa điểm 2, Tin/THQT bỏ qua; GV không được dạy 2 tiết liền ở 2 cơ sở trừ cặp tiết 2→3. Đếm bằng `loc.py <store>`
+  (TKB 13/11: 84 lượt; bản D: 75). `solve_cc.py --locrule` (cứng, chỉ cấm lượt mới) / `--locall --wloc N` (phạt mọi lượt); `--optcell "lop|ma|o"` = ô tùy chọn chỉ cho 1 bài.
+  Văn 6A7 không đổi thẳng được (cô Tuyền dạy 6A13 tiết 4 sáng T2) → **Văn 6A7 đặt tiết 2 sáng T2 (ghim)**, khoá tiết 4, GDĐP về buổi chính; liền mạch với tiết sáng Đ2 của cô Tuyền.
+  Rồi xếp lại toàn trường `--locall` (wloc 60 → 300, hint nối tiếp H → I → J). **Bản cuối J** (`store_J.json`, đã ghi đè file .cherry): verify 0 lỗi, 0 buổi ≥2 tiết trống,
+  **715 buổi · 63 tiết trống · 11 buổi 1 tiết · 15 lượt chuyển cơ sở sát tiết** (3 lượt là hai ô ghim cứng: Quí, Phát, Th.Hương chiều T2 t3→t4; phần lớn còn lại là ÔnTS K9 ghim cạnh tiết K7).
+  Tiết trống tăng (31 → 63) là giá của luật di chuyển. Cô Tú hết buổi 1 tiết.
 - **Bàn giao**: `~/Downloads/af5ldw7i8y6_TanPhuTrung_PCCM_05-12.cherry` — chủ dự án tự nhập (nút File .cherry = THAY toàn bộ kho); nếu kho sống đã sửa sau 13/11 thì phải xuất kho sống và chạy lại `prep.py`/`prep2.py` trên đó.
   Ghi xong nên tải kho về chạy `verify.py`. Test không chạy (chỉ dữ liệu trường + docs).
 
