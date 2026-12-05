@@ -29,6 +29,11 @@
   Phong, Trang Quyên; Thu Trâm không tiết; Minh Trung GDĐP 6a5–6a7 + 9a1): khớp phần đã áp. So file lần 2 ↔ lần 3 còn `MT.Thắng` (+9A7) và `KHTN.Hà`
   (+TNCĐ 8A1) — đối ứng của Trang Quyên/Trâm, giữ theo file. **Luật mới: `TIN.Phong` không dạy thứ 4** → `store_rules6.json` (fixedOff T3+T4);
   lưới `w3` đã đúng sẵn (Phong chỉ sáng T5) nên không giải lại; `store_final6.json` → ghi đè file `.cherry` cùng tên (986 tiết, 310/1/15/0).
+- **05/12 (2)**: chủ dự án "thầy Phong dạy thứ 2 được không? trường không dạy chiều thứ 6 sao lại mở chiều thứ 6". **Lỗi của bản trước**: `ant_model.py`
+  cho khung linh hoạt 7A1/8A1/9A1 mở chiều T6 chỉ với phạt `t6` → 8 tiết chiều T6 (TKB 2 không có). Sửa: khung FLEX bỏ hẳn chiều T6 (vòng `range(4)`).
+  `TIN.Phong` chỉ dạy thứ 2 (`store_rules7.json`, fixedOff T3–T7). Giải lại `x1` 600 s (hint/ref `w3`) → LNS `x2` k8, `x3` k10 → `store_final7.json`:
+  986 tiết, 0 tiết chiều T6, Phong 7A7/7A8 tiết 3–4 sáng T2, verify 0, `check3.py` 0 lỗi (trừ 6A1 ghim), **309 buổi · 1 lẻ · 8 trống 1 · 0 trống 2**.
+  Khác bản gửi trước 426 ô. Ghi đè `.cherry` cùng tên. `check3.py` thêm kiểm chiều T6 + Phong.
 
 ## 2026-12-05 THCS Hòa Phú (sid wj2ny4ilyp2, áp dụng 07/12/2026) — PCCM mới, xếp lại toàn trường — CHƯA GHI vào kho (chờ nhập), lượt 2 = store2
 
