@@ -34,6 +34,12 @@
   Rồi xếp lại toàn trường `--locall` (wloc 60 → 300, hint nối tiếp H → I → J). **Bản cuối J** (`store_J.json`, đã ghi đè file .cherry): verify 0 lỗi, 0 buổi ≥2 tiết trống,
   **715 buổi · 63 tiết trống · 11 buổi 1 tiết · 15 lượt chuyển cơ sở sát tiết** (3 lượt là hai ô ghim cứng: Quí, Phát, Th.Hương chiều T2 t3→t4; phần lớn còn lại là ÔnTS K9 ghim cạnh tiết K7).
   Tiết trống tăng (31 → 63) là giá của luật di chuyển. Cô Tú hết buổi 1 tiết.
+- **Lượt 3 (05/12 tối)** — "sao cô Hậu lại lẻ tiết?". Cấm buổi 1 tiết cho mọi GV → INFEASIBLE; thử từng GV: 5 buổi lẻ là **bắt buộc theo luật cũ**
+  (A.Lan/A.Nga: Anh K9 3 tiết, ≤2/ngày, chỉ 1 lớp sáng → tiết thứ 3 đứng một mình — đây là nguyên nhân "chưa rõ" của mục 13/11; A.Hải: 8A8 tương tự;
+  CN.Bằng: HĐTN 6A1 tiết thứ 3, lớp sáng duy nhất; CN.Thiện: 8A10 là lớp chiều duy nhất, 1 tiết CN). **Ti.Hậu** lẻ vì luật cũ `oneLocationPerSession`
+  (sáng T5 Tin 7A9/7A10 t1–2 ở Đ1, HĐTN 6A9 ở Đ2) → tắt luật đó **riêng sáng T5** của Hậu (chuyển cơ sở ở giờ ra chơi 2–3, đúng luật chủ dự án nêu).
+  Thêm `--maxgap1` (≤1 tiết trống/buổi GV, cứng). **Bản cuối M** (`store_M.json`, file .cherry đã ghi đè): verify 0 lỗi, 0 buổi ≥2 trống,
+  **715 buổi · 69 tiết trống · 10 buổi 1 tiết** (Nhạc.Dương ×4, Định, Bằng, Thiện, Lan, Nga, Hải — đều bắt buộc), 15 lượt chuyển cơ sở sát tiết; đổi 33 ô so với J.
 - **Bàn giao**: `~/Downloads/af5ldw7i8y6_TanPhuTrung_PCCM_05-12.cherry` — chủ dự án tự nhập (nút File .cherry = THAY toàn bộ kho); nếu kho sống đã sửa sau 13/11 thì phải xuất kho sống và chạy lại `prep.py`/`prep2.py` trên đó.
   Ghi xong nên tải kho về chạy `verify.py`. Test không chạy (chỉ dữ liệu trường + docs).
 
