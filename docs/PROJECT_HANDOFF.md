@@ -25,6 +25,10 @@
   `rb_check.js` không chạy (máy Mac không có node).
 - **Bàn giao**: `phancong/annhontay/moi/6c5p6ewusv3_PCCM_lan3.cherry` (meta.scheduleSid đã đổi sang v3) để chủ dự án nhập bằng nút File .cherry —
   nhập = THAY TOÀN BỘ kho v3; nếu kho v3 đã sửa khác TKB 2 thì phải xuất kho v3 ra và chạy lại `change3.py` trên đó.
+- **05/12 trường phản hồi** (danh sách GV đổi PCCM: Mỹ Trúc, Chuẩn, Song Đào, Kim Quyên, Mỹ Tiên, Trang, Phưởng, Chấp, Tùng, Hảo, Thanh Mai, Minh An,
+  Phong, Trang Quyên; Thu Trâm không tiết; Minh Trung GDĐP 6a5–6a7 + 9a1): khớp phần đã áp. So file lần 2 ↔ lần 3 còn `MT.Thắng` (+9A7) và `KHTN.Hà`
+  (+TNCĐ 8A1) — đối ứng của Trang Quyên/Trâm, giữ theo file. **Luật mới: `TIN.Phong` không dạy thứ 4** → `store_rules6.json` (fixedOff T3+T4);
+  lưới `w3` đã đúng sẵn (Phong chỉ sáng T5) nên không giải lại; `store_final6.json` → ghi đè file `.cherry` cùng tên (986 tiết, 310/1/15/0).
 
 ## 2026-12-05 THCS Hòa Phú (sid wj2ny4ilyp2, áp dụng 07/12/2026) — PCCM mới, xếp lại toàn trường — CHƯA GHI vào kho (chờ nhập), lượt 2 = store2
 
