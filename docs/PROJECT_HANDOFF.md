@@ -77,6 +77,12 @@
   `TIN.Phong` chỉ dạy thứ 2 (`store_rules7.json`, fixedOff T3–T7). Giải lại `x1` 600 s (hint/ref `w3`) → LNS `x2` k8, `x3` k10 → `store_final7.json`:
   986 tiết, 0 tiết chiều T6, Phong 7A7/7A8 tiết 3–4 sáng T2, verify 0, `check3.py` 0 lỗi (trừ 6A1 ghim), **309 buổi · 1 lẻ · 8 trống 1 · 0 trống 2**.
   Khác bản gửi trước 426 ô. Ghi đè `.cherry` cùng tên. `check3.py` thêm kiểm chiều T6 + Phong.
+- **05/12 (3)**: chủ dự án "các tiết anh văn tối đa 2 tiết/buổi, như 6A1 sáng thứ 4 là không đúng" (6A1 sáng T4 = TABN×2 + TA×2; còn 6A5 chiều T5,
+  7A6 sáng T5; TKB 2 cũng có 9A1 chiều T4). Giới hạn cũ chỉ theo TỪNG lesson (`gioihan` 2) nên TA + TABN cộng dồn lọt. Sửa `ant_model.py`: mỗi lớp mỗi buổi
+  ΣTA+TANN ≤ 2; `check3.py` kiểm theo. Giải `y1` 600 s (hint/ref `x3`, thả 1 ghim mềm 7A8) → LNS `y2` k8, `y3` k10 (dừng tay ~1700 s, lưới tốt nhất
+  đã lưu) → `store_final8.json`: 986 tiết, 0 ghim lệch, verify 0, `check3.py` 0 lỗi (trừ 6A1 ghim), **312 buổi · 1 lẻ · 14 trống 1 · 0 trống 2**.
+  Ghi luật vào Yêu cầu của app: `groups.subject.ANHVAN` (items TA, TANN + 17 tên TABN) + `subjectGroup.ANHVAN.byClass.*.maxPeriods = {sang:2, chieu:2}`
+  → `store_final8b.json` → ghi đè `.cherry`. CHƯA kiểm bằng `tkb-constraints.js` thật (không có node) — engine v3 có đọc `subjectGroup` hay không chưa rõ.
 
 ## 2026-12-05 THCS Hòa Phú (sid wj2ny4ilyp2, áp dụng 07/12/2026) — PCCM mới, xếp lại toàn trường — CHƯA GHI vào kho (chờ nhập), lượt 2 = store2
 
