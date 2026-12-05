@@ -60,6 +60,11 @@
   **720 buổi · 68 tiết trống · 9 buổi 1 tiết**, 0 buổi ≥2 trống; **19 lượt chuyển cơ sở sát tiết** (3 ghim–ghim; 16 cạnh ghim ÔnTS chiều t2–3 ở Đ2
   của GV dạy 7A/8A chiều ở Đ1, không tránh được, cận dưới ≈ 19–20); 8 lớp có HĐTN 3 tiết liền. Verify chỉ báo **sân GDTC** quá mức ở sáng T3 t1–2 (8 lớp, Đ1)
   và chiều T3 t2–3 (3 lớp, Đ2), **toàn bộ là ghim chủ dự án tự đặt**.
+- **Lượt 6 (05–06/12 ~23:30)** — chủ dự án nhập R, dời ÔnTS 9A7/9A11/9A13/9A17 sang chiều t4–5, xoá 11 ô, đổi giờ nghỉ (thêm Ti.Hậu sáng T3,
+  TN.Thanh chiều T4 t2–5; bỏ nghỉ TN.Tân, TN.Thủy, V.Dung), ÔnTSVăn cho phép vắt ra chơi chiều; môn AI đổi số tiết nhưng **chưa phân công GV, không có trên lưới**
+  → bỏ qua. Bản sao `live2330/`, lấp lỗ → `cur10.json`. S: 14 lượt chuyển cơ sở, 1 tiết trùng Nhơn–Hải; T (`--wpair 2000`): **0 trùng Nhơn–Hải**,
+  **716 buổi · 66 trống · 12 buổi 1 tiết** (thêm Nhơn, Chi), **14 lượt chuyển cơ sở sát tiết** (19 → 14 nhờ ÔnTS dời t4–5), 0 buổi ≥2 trống, giữ 100% ghim.
+  Sân GDTC sáng/chiều T3 vẫn vượt mức — do ghim của trường. Xuất `~/Downloads/af5ldw7i8y6_TanPhuTrung_toiuu2_05-12.cherry`.
 - **Bàn giao**: `~/Downloads/af5ldw7i8y6_TanPhuTrung_PCCM_05-12.cherry` — chủ dự án tự nhập (nút File .cherry = THAY toàn bộ kho); nếu kho sống đã sửa sau 13/11 thì phải xuất kho sống và chạy lại `prep.py`/`prep2.py` trên đó.
   Ghi xong nên tải kho về chạy `verify.py`. Test không chạy (chỉ dữ liệu trường + docs).
 
