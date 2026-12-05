@@ -49,6 +49,17 @@
   (8A1 và 8A2 TATC cùng A.Duyên mà cô chỉ trống chiều T2 → 8A2 xếp chiều T5: Nhạc t1, TATC t2–4, MT t5). **Bản cuối P** (`store_P.json`, .cherry đã ghi đè):
   verify 0 lỗi (29 "ghim đổi" là các bài thả ghim), 0 vi phạm 5 luật mới, 0 buổi ≥2 trống, **715 buổi · 71 tiết trống · 11 buổi 1 tiết**
   (thêm MT.Nam, Ti.Dương; Định hết lẻ), 15 lượt chuyển cơ sở sát tiết, số buổi trái của lớp vẫn 202.
+- **Lượt 5 (05/12 ~22:30)** — chủ dự án đã nhập bản P, tự dời nhiều ghim (GDTC, THQT, ÔnTS, TATC, Nhạc/MT), xoá 31 ô tự do, đổi vài giờ nghỉ GV
+  rồi xuất `~/Downloads/af5ldw7i8y6.cherry` (bản sao `scratch/af5ldw_pccm1205/live2205/`). Yêu cầu: giữ mọi ghim, tối ưu phần còn lại; HĐTN được 3 tiết liền
+  (`pccmGioihanMatrix` HĐTN = 3 cho 56 lớp); chuyển cơ sở phải có tiết trống hoặc ở ra chơi 2–3 (`--wloc 5000`, gần như cứng);
+  **T.Nhơn và A.Hải hạn chế dạy cùng giờ** (`--avoidpair`, chủ dự án xác nhận cô Hải = A.Hải). `prep8.py`: lấp 31 ô trống bằng đúng bài thiếu → `cur8.json`.
+  **INFEASIBLE** vì giờ nghỉ mới của **V.Hoa tiết 1 chiều T3**: 16 tiết Văn 7A chiều, nghỉ cả T4, chiều T2 t4–5 ghim HĐTN cả 4 lớp, chiều T3 t2–3 ghim ÔnTSVăn 9A11
+  → chỉ còn 15 chỗ. Tìm ra nhờ chế độ `CORE=1` mới trong `solve_cc.py` (literal giả định theo lớp-buổi / GV-buổi → `SufficientAssumptionsForInfeasibility`).
+  Chủ dự án chọn **bỏ giờ nghỉ đó**; đồng thời tắt `oneLocationPerSession` chiều T3 của V.Hoa → `cur9.json`.
+  **Bản cuối R** (`store_R.json` → `~/Downloads/af5ldw7i8y6_TanPhuTrung_toiuu_05-12.cherry`): giữ 100% ghim; 0 trùng giờ Nhơn–Hải; 0 vi phạm trái buổi/GDTC T5;
+  **720 buổi · 68 tiết trống · 9 buổi 1 tiết**, 0 buổi ≥2 trống; **19 lượt chuyển cơ sở sát tiết** (3 ghim–ghim; 16 cạnh ghim ÔnTS chiều t2–3 ở Đ2
+  của GV dạy 7A/8A chiều ở Đ1, không tránh được, cận dưới ≈ 19–20); 8 lớp có HĐTN 3 tiết liền. Verify chỉ báo **sân GDTC** quá mức ở sáng T3 t1–2 (8 lớp, Đ1)
+  và chiều T3 t2–3 (3 lớp, Đ2), **toàn bộ là ghim chủ dự án tự đặt**.
 - **Bàn giao**: `~/Downloads/af5ldw7i8y6_TanPhuTrung_PCCM_05-12.cherry` — chủ dự án tự nhập (nút File .cherry = THAY toàn bộ kho); nếu kho sống đã sửa sau 13/11 thì phải xuất kho sống và chạy lại `prep.py`/`prep2.py` trên đó.
   Ghi xong nên tải kho về chạy `verify.py`. Test không chạy (chỉ dữ liệu trường + docs).
 
