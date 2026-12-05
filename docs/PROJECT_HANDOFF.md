@@ -40,6 +40,15 @@
   (sáng T5 Tin 7A9/7A10 t1–2 ở Đ1, HĐTN 6A9 ở Đ2) → tắt luật đó **riêng sáng T5** của Hậu (chuyển cơ sở ở giờ ra chơi 2–3, đúng luật chủ dự án nêu).
   Thêm `--maxgap1` (≤1 tiết trống/buổi GV, cứng). **Bản cuối M** (`store_M.json`, file .cherry đã ghi đè): verify 0 lỗi, 0 buổi ≥2 trống,
   **715 buổi · 69 tiết trống · 10 buổi 1 tiết** (Nhạc.Dương ×4, Định, Bằng, Thiện, Lan, Nga, Hải — đều bắt buộc), 15 lượt chuyển cơ sở sát tiết; đổi 33 ô so với J.
+- **Lượt 4 (05/12 khuya)** — chủ dự án đối chiếu luật TKB 5 (af5ldw7i8y5): (1) lớp trái buổi **không xếp tiết 5 sáng / tiết 1 chiều**, trừ Âm nhạc;
+  (2) **bỏ Bản ngữ** (tạm ngưng: 28 ô khoá, xoá pccm/mon); (3) GDTC sinh hoạt chuyên môn thứ 5 → **cả 10 GV GDTC nghỉ trọn thứ 5**;
+  (4) **cô Định 3 tiết HĐTN liền sáng T2** (6A15 t1–3 ghim, `maxSessions` 1, giới hạn 3/ngày); (5) **khoá Ti.Ân tiết 5 sáng T3**.
+  `prep7.py` → `cur7.json`; `solve_cc.py` thêm `--tbedge` (luật 1), env `RELDAY` (giới hạn ngày cho bài thả ghim), và **sửa 2 lỗi của `--release`**:
+  trần "≤2 tiết/buổi" làm TATC 3 tiết thả ghim luôn INFEASIBLE; bài thả ghim không được vào ô mà bài thả ghim khác cùng lớp vừa rời.
+  Phải thả ghim thêm: TATC 7A1/7A3/8A1/8A2, THQT 7A5/7A9, Tin 9A10, GDTC 6A2/6A13/7A20/8A13/9A6/9A11/9A15/8A1, Nhạc+MT 8A2
+  (8A1 và 8A2 TATC cùng A.Duyên mà cô chỉ trống chiều T2 → 8A2 xếp chiều T5: Nhạc t1, TATC t2–4, MT t5). **Bản cuối P** (`store_P.json`, .cherry đã ghi đè):
+  verify 0 lỗi (29 "ghim đổi" là các bài thả ghim), 0 vi phạm 5 luật mới, 0 buổi ≥2 trống, **715 buổi · 71 tiết trống · 11 buổi 1 tiết**
+  (thêm MT.Nam, Ti.Dương; Định hết lẻ), 15 lượt chuyển cơ sở sát tiết, số buổi trái của lớp vẫn 202.
 - **Bàn giao**: `~/Downloads/af5ldw7i8y6_TanPhuTrung_PCCM_05-12.cherry` — chủ dự án tự nhập (nút File .cherry = THAY toàn bộ kho); nếu kho sống đã sửa sau 13/11 thì phải xuất kho sống và chạy lại `prep.py`/`prep2.py` trên đó.
   Ghi xong nên tải kho về chạy `verify.py`. Test không chạy (chỉ dữ liệu trường + docs).
 
