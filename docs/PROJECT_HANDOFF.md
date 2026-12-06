@@ -71,6 +71,13 @@
   Giải ít thay đổi (`--wmove 100` rồi 5, `cur11.json`) → **Y**: giữ 100% ghim, 66 ô đổi so với bản trường, **8 buổi 1 tiết** (chỉ còn Nhạc.Dương ×4, Lan, Nga, Hải, Thiện
   — đều bắt buộc), 14 lượt chuyển cơ sở, nhưng **86 tiết trống** (T: 66) và **1 tiết trùng Nhơn–Hải** (chiều T4 t3: 8A13 Toán / 7A4 Anh).
   Xuất `~/Downloads/af5ldw7i8y6_TanPhuTrung_toiuu3_06-12.cherry`.
+- **Lượt 8 (06/12 trưa)** — "cô Đặng Thị Dung nghỉ chuyên môn cả ngày thứ 3; thầy Tâm Sử nghỉ thứ 6 nếu được". Cả tổ Sử–Địa nghỉ chuyên môn T3,
+  riêng SĐ.Dung đang nghỉ T5 → **đổi nghỉ T5 thành T3** (không cộng dồn); SĐ.Tâm nghỉ thêm trọn T6 (giải được, cứng). `prep12.py` → `cur12.json` (từ `store_Y.json`).
+  Giải `wmove 5` + hint Y đảo 677 ô (705 buổi/98 trống) → bỏ; `wmove 100` → **Zm**: đổi 42 ô, giữ 100% ghim, **717 buổi · 102 trống · 8 buổi 1 tiết**
+  (như Y), 14 lượt chuyển cơ sở, 1 tiết trùng Nhơn–Hải; polish `wmove 5` từ Zm chỉ được 101 trống → giữ Zm. `check12.py <web> [base] GV…` in lịch GV
+  theo nhãn đầy đủ (bản cũ so nhãn thô với mã môn nên sót tiết). Xuất `~/Downloads/af5ldw7i8y6_TanPhuTrung_toiuu4_06-12.cherry` (`store_Zm.json`).
+  Scratchpad bị dọn giữa phiên → venv ortools phải tạo lại (`python3 -m venv venv && pip install ortools openpyxl`); python3 hệ thống không có ortools.
+  Việc dở: hoàn chỉnh sheet tổng PCCM Excel theo kho (diff ở `tonghop/cmp.py`, `cmp2.py`) — tạm dừng theo yêu cầu.
 - **Bàn giao**: `~/Downloads/af5ldw7i8y6_TanPhuTrung_PCCM_05-12.cherry` — chủ dự án tự nhập (nút File .cherry = THAY toàn bộ kho); nếu kho sống đã sửa sau 13/11 thì phải xuất kho sống và chạy lại `prep.py`/`prep2.py` trên đó.
   Ghi xong nên tải kho về chạy `verify.py`. Test không chạy (chỉ dữ liệu trường + docs).
 
