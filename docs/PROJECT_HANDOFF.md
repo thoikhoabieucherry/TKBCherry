@@ -65,6 +65,12 @@
   → bỏ qua. Bản sao `live2330/`, lấp lỗ → `cur10.json`. S: 14 lượt chuyển cơ sở, 1 tiết trùng Nhơn–Hải; T (`--wpair 2000`): **0 trùng Nhơn–Hải**,
   **716 buổi · 66 trống · 12 buổi 1 tiết** (thêm Nhơn, Chi), **14 lượt chuyển cơ sở sát tiết** (19 → 14 nhờ ÔnTS dời t4–5), 0 buổi ≥2 trống, giữ 100% ghim.
   Sân GDTC sáng/chiều T3 vẫn vượt mức — do ghim của trường. Xuất `~/Downloads/af5ldw7i8y6_TanPhuTrung_toiuu2_05-12.cherry`.
+- **Lượt 7 (06/12 sáng)** — chủ dự án chê nhiều buổi 1 tiết; nhập T rồi tự sửa cô Tuyền (bỏ ghim Văn 6A7 sáng T2, ghim CN 6A7 sáng T2 t4),
+  đổi MT/Văn/GDĐP 8A16/8A17 (gom thầy Nam), mở nghỉ chiều t4 của GD.Chi; xuất lại (`live3/`), nhờ gom thầy Nhơn. Lưu ý `single_ok6.txt` gần như gồm
+  mọi GV nên `--nosingle` cũ hầu như không có tác dụng; nay `single_ok10.txt` bỏ V.Tuyền, T.Nhơn, GD.Chi, MT.Nam (cấm buổi 1 tiết cứng).
+  Giải ít thay đổi (`--wmove 100` rồi 5, `cur11.json`) → **Y**: giữ 100% ghim, 66 ô đổi so với bản trường, **8 buổi 1 tiết** (chỉ còn Nhạc.Dương ×4, Lan, Nga, Hải, Thiện
+  — đều bắt buộc), 14 lượt chuyển cơ sở, nhưng **86 tiết trống** (T: 66) và **1 tiết trùng Nhơn–Hải** (chiều T4 t3: 8A13 Toán / 7A4 Anh).
+  Xuất `~/Downloads/af5ldw7i8y6_TanPhuTrung_toiuu3_06-12.cherry`.
 - **Bàn giao**: `~/Downloads/af5ldw7i8y6_TanPhuTrung_PCCM_05-12.cherry` — chủ dự án tự nhập (nút File .cherry = THAY toàn bộ kho); nếu kho sống đã sửa sau 13/11 thì phải xuất kho sống và chạy lại `prep.py`/`prep2.py` trên đó.
   Ghi xong nên tải kho về chạy `verify.py`. Test không chạy (chỉ dữ liệu trường + docs).
 
