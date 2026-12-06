@@ -78,6 +78,15 @@
   theo nhãn đầy đủ (bản cũ so nhãn thô với mã môn nên sót tiết). Xuất `~/Downloads/af5ldw7i8y6_TanPhuTrung_toiuu4_06-12.cherry` (`store_Zm.json`).
   Scratchpad bị dọn giữa phiên → venv ortools phải tạo lại (`python3 -m venv venv && pip install ortools openpyxl`); python3 hệ thống không có ortools.
   Việc dở: hoàn chỉnh sheet tổng PCCM Excel theo kho (diff ở `tonghop/cmp.py`, `cmp2.py`) — tạm dừng theo yêu cầu.
+- **File PCCM tổng hợp (06/12 tối)** — "tổng hợp lại phân công từng môn, làm lại phân công tổng, đưa ra Desktop; chủ nhiệm 6A1 = Nguyễn Ánh Linh".
+  Bản `-2-2.xlsx` đã bị xoá khỏi Downloads → dùng `iCloud Downloads/PCCM_HKI_2026-2027_cap_nhat-2.xlsx` (đã kiểm: sheet tổng + TÍNH TIẾT trùng bản -2-2,
+  sheet môn chỉ khác 4 dòng CN/AN mà kho đã có). `tonghop/build.py` (in.xlsx, store_Zm.json, out): sửa 6 dòng sheet môn cho khớp kho (KHTN Nữ +GDĐP 8A12;
+  LS DL Kiều −GDĐP 9A16, M 19; CN Liên −GDĐP 9A2/9A5 −HĐTN 8A4; CN Phượng +GDĐP 9A5; AN Dương/Hiền đổi 8A12↔8A16) + TÍNH TIẾT F; Hậu M 20→16, P 4;
+  TOAN!M20 (Hùng) trỏ nhầm TÍNH TIẾT I8 → I32. **Sheet tổng: cột L, M = công thức trỏ về sheet môn** (134 dòng), N–S giữ nguyên; 3 chỗ P/Q khác sheet môn ghi RÀ SOÁT.
+  GVCN 6A1: Bằng → Linh (chuyển P 4; HĐTN 6A1 vẫn là Bằng theo TKB — RÀ SOÁT "Cần xác nhận"). Sheet HĐTN-GDĐP thêm cột G–I (PCCM chốt, khác Word).
+  Máy không có LibreOffice → `tonghop/inject_values.py` tự tính và ghi `<v>` cho 1262 ô công thức (1195 ô trùng giá trị Excel cũ; khác chỉ ở ô đã sửa);
+  `tonghop/verify_xlsx.py`, `cmp3.py` = 0 lệch với kho. Kết quả `~/Desktop/PCCM_HKI_2026-2027_tong_hop_06-12.xlsx` (tổng tiết 2291, trước 2287).
+  Lưu ý: E155 sheet tổng là "x " (có dấu cách) nên COUNTIF đếm thiếu 1 BC (126/127) — lỗi có sẵn, chưa sửa.
 - **Bàn giao**: `~/Downloads/af5ldw7i8y6_TanPhuTrung_PCCM_05-12.cherry` — chủ dự án tự nhập (nút File .cherry = THAY toàn bộ kho); nếu kho sống đã sửa sau 13/11 thì phải xuất kho sống và chạy lại `prep.py`/`prep2.py` trên đó.
   Ghi xong nên tải kho về chạy `verify.py`. Test không chạy (chỉ dữ liệu trường + docs).
 
