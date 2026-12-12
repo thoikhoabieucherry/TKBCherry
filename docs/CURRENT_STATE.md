@@ -2,6 +2,8 @@
 
 *Cập nhật: 2026-11-24. File này là bản tóm tắt ngắn để onboard nhanh; chi tiết từng phiên làm việc nằm trong `PROJECT_HANDOFF.md` (mục cũ hơn ở `docs/archive/`).*
 
+*Việc xếp TKB theo yêu cầu riêng của một trường (CP-SAT ngoài app, giao file `.cherry`, không deploy): sổ tay [`QUY_TRINH_XEP_TKB_THEO_YEU_CAU.md`](QUY_TRINH_XEP_TKB_THEO_YEU_CAU.md) (12/12/2026), viết cho agent ngoài (Dot/Codex).*
+
 ## Sản phẩm
 
 - **Công tắc "Agent" trên tkbcherry.com (31/10/2026, đã deploy)**: máy Windows mặc định BẬT — 🍒 Cherry và Tối ưu xếp bằng Cherry.exe trên máy người dùng (bấm Cherry khi chưa chạy: mở `cherry-local://` hoặc hộp tải từ trang Netlify; hộp có nút tắt Agent), xếp mới có nháp FET trong trình duyệt; TẮT, Mac, điện thoại = máy chủ như cũ. `localStorage.TKB_AGENT_MODE_V1` ("off" = tắt). Popup "Tính năng mới" một lần mỗi trình duyệt (`TKB_AGENT_ANNOUNCE_V1`). Lượt Cherry.exe không trừ hạn mức gói (quyết định chủ dự án). Chi tiết `PROJECT_HANDOFF.md` mục 31/10.

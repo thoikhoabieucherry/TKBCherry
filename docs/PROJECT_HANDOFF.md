@@ -9,6 +9,16 @@
 > - [`2026-07-28 – 2026-08-09`](archive/PROJECT_HANDOFF_2026-07-28_2026-08-09.md)
 > Chính sách: đầu mỗi tháng, chuyển các mục của tháng trước vào `docs/archive/`.
 
+## 2026-12-12 Sổ tay "xếp TKB theo yêu cầu của trường" cho agent ngoài
+
+- **Chủ dự án**: "viết md cho cách thực hiện sắp xếp của chương trình để giao cho Dot của OpenAI làm".
+- Thêm `docs/QUY_TRINH_XEP_TKB_THEO_YEU_CAU.md`: quy tắc bắt buộc, môi trường (venv ortools; Mac không có node/LibreOffice/SSH),
+  cấu trúc file `.cherry` và kho (lưới, ô ghim, `tkbConstraints`, bảng khoá luật ↔ tên trong app), 8 bước
+  (nền → prep → kiểm khả thi → `solve_cc.py` → `verify.py` → `finalize.py` → báo cáo), cờ của `solve_cc.py`, mô hình CP-SAT,
+  xử lý vô nghiệm (`CORE=1`) và buổi lẻ bắt buộc, 13 bẫy đã gặp, mẫu báo cáo + mục handoff, việc Excel PCCM, danh sách script mẫu.
+- Script mẫu vẫn nằm trong `scratch/` (gitignored). Agent chạy trên bản clone GitHub sẽ không có, cần chép sang hoặc đưa vào `tools/`.
+- `CURRENT_STATE.md` thêm dòng trỏ tới sổ tay. Chỉ có docs, không chạy test.
+
 ## 2026-12-05 THCS Tân Phú Trung TKB 6 (sid af5ldw7i8y6) — PCCM HKI cập nhật 05/12, xếp lại toàn trường — CHƯA GHI vào kho (chờ nhập .cherry)
 
 - **Chủ dự án**: "xem các sheet từng môn (không dùng sheet tổng) của `Downloads/PCCM_HKI_2026-2027_cap_nhat-2-2.xlsx`, xếp TKB sid af5ldw7i8y6, chỉ đổi phân công, giữ nguyên tắc cũ".
