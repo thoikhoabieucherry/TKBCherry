@@ -2,7 +2,7 @@
 
 *Cập nhật: 2026-11-24. File này là bản tóm tắt ngắn để onboard nhanh; chi tiết từng phiên làm việc nằm trong `PROJECT_HANDOFF.md` (mục cũ hơn ở `docs/archive/`).*
 
-*Việc xếp TKB theo yêu cầu riêng của một trường (CP-SAT ngoài app, giao file `.cherry`, không deploy): sổ tay [`QUY_TRINH_XEP_TKB_THEO_YEU_CAU.md`](QUY_TRINH_XEP_TKB_THEO_YEU_CAU.md) (12/12/2026), viết cho agent ngoài (Dot/Codex).*
+*Việc xếp TKB theo yêu cầu riêng của một trường (CP-SAT ngoài app, giao file `.cherry`, không deploy): sổ tay [`QUY_TRINH_XEP_TKB_THEO_YEU_CAU.md`](QUY_TRINH_XEP_TKB_THEO_YEU_CAU.md) (12/12/2026), viết cho agent ngoài (Dot/Codex). Bản tự đủ giao cho Dot (kèm bộ script dùng chung): [`DOT_XEP_TKB.md`](DOT_XEP_TKB.md).*
 
 ## Sản phẩm
 

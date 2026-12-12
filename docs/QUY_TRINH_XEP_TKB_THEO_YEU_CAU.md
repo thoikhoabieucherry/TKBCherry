@@ -4,6 +4,9 @@
 Rút ra từ các đợt đã làm: Tân Phú Trung, Hòa Phú, An Nhơn Tây, Phạm Văn Hai, Củ Chi 2, Nguyễn Huệ (chi tiết từng đợt nằm trong
 `docs/PROJECT_HANDOFF.md`).*
 
+> **Bản giao cho Dot**: [`DOT_XEP_TKB.md`](DOT_XEP_TKB.md) là tài liệu tự đủ (quy trình + bộ script dùng chung `solve.py`/`verify.py`/…
+> nằm ngay trong file, luật riêng của trường để trong `truong.json`). Sổ tay này giữ lịch sử và các script cũ theo từng trường trong `scratch/`.
+
 ---
 
 ## 0. Tóm tắt

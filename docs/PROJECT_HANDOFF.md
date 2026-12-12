@@ -18,6 +18,17 @@
   xử lý vô nghiệm (`CORE=1`) và buổi lẻ bắt buộc, 13 bẫy đã gặp, mẫu báo cáo + mục handoff, việc Excel PCCM, danh sách script mẫu.
 - Script mẫu vẫn nằm trong `scratch/` (gitignored). Agent chạy trên bản clone GitHub sẽ không có, cần chép sang hoặc đưa vào `tools/`.
 - `CURRENT_STATE.md` thêm dòng trỏ tới sổ tay. Chỉ có docs, không chạy test.
+- **Bản riêng cho Dot** (chủ dự án: "viết riêng md cho Dot"): `docs/DOT_XEP_TKB.md`, tài liệu tự đủ, kèm 7 script dùng chung ở phụ lục
+  (`solve.py` CP-SAT đọc luật app + `truong.json`, `verify.py` độc lập tách lỗi mới / có sẵn trong bản nền / do ghim, `finalize.py`,
+  `cherry_io.py`, `prep_lib.py`, `suc_chua.py`, `lich_gv.py`). Nguồn ở `scratch/dot_kit/` (gitignored), dựng lại md bằng
+  `cd scratch/dot_kit && python3 build_md.py ../../docs/DOT_XEP_TKB.md` (ghép `DOT_template.md` + `tests.md` + script).
+  Luật miệng của Tân Phú Trung đã chuyển thành `scratch/dot_kit/truong_tanphutrung.json`; các trường khác chưa có `truong.json`.
+- Đã thử trên kho thật: `verify.py` trên bản giao Tân Phú Trung khớp số cũ (717/102/8/14) và tìm thêm 1 lỗi có sẵn (9A15 Toán 3 tiết T4,
+  giới hạn 2); `--fixcur` OPTIMAL ở Tân Phú Trung, Hòa Phú, An Nhơn Tây, Phạm Văn Hai (PVH cần `bo_qua_luat`: lịch đang dùng có
+  31 chỗ avoidBreakPair23 chiều + CN.Vân 10 tiết/ngày); giải lại lượt 8 Tân Phú Trung 600 s → 718 buổi · 99 trống · 9 buổi 1 tiết · 36 ô đổi,
+  0 lỗi (bản tay: 717 · 102 · 8 · 38). Lượt ngắn (≤ 4 phút) chưa hội tụ.
+- Phát hiện: `timeLimit.perSlotBySession.subjects` trong app đếm số MÔN khác nhau chứ không phải số lớp, nên "Tin ≤ 3/tiết" của Tân Phú Trung
+  (nhóm 1 môn) không có tác dụng trong app. Giới hạn phòng Tin thật chỉ nằm trong script.
 
 ## 2026-12-05 THCS Tân Phú Trung TKB 6 (sid af5ldw7i8y6) — PCCM HKI cập nhật 05/12, xếp lại toàn trường — CHƯA GHI vào kho (chờ nhập .cherry)
 
