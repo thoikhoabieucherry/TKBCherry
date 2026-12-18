@@ -9,6 +9,20 @@
 > - [`2026-07-28 – 2026-08-09`](archive/PROJECT_HANDOFF_2026-07-28_2026-08-09.md)
 > Chính sách: đầu mỗi tháng, chuyển các mục của tháng trước vào `docs/archive/`.
 
+## 2026-12-18 THCS Trần Hưng Đạo (sid `ad4acb5dcf6`, 23 lớp/45 GV) — gỡ hết buổi 1 tiết — ĐÃ GHI vào kho
+
+- **Chủ dự án**: "TKB này bị gì mà vẫn bị 3 buổi 1 tiết" → "xử lý triệt để cho tôi nhanh lên". Kho khác hẳn trường THĐ 61 lớp (`cquz335tkr*`).
+- Bấm Tối ưu "1 tiết/buổi" 2 lượt trên app chỉ đẩy buổi lẻ từ GV này sang GV khác (7 → 5 → 4). Lượt 2 engine báo "1 tiết/buổi 0 ➔ 0 · Buổi 23"
+  (~10% số buổi thật) nên không nhìn thấy các buổi lẻ còn lại; **chưa điều tra** vì sao engine thu hẹp phạm vi như vậy.
+- Giải CP-SAT ngoài app bằng `scratch/dot_kit` (chép sang `scratch/thd_ad4acb_1218/`), `--nosingle`. **Sửa 2 chỗ mô hình** (chỉ trong bản chép):
+  (1) `mon.gioihan` trong app là **tiết/BUỔI** (`showTKBError` ở phanmon.js), kit hiểu là tiết/ngày nên vô nghiệm ngay; luật `lessonBlocks` nâng
+  trần buổi lên cỡ cụm; (2) thêm `lessonBlocks.max` (app có kiểm, kit chỉ có min). `docs/DOT_XEP_TKB.md` mục 4.2 còn ghi sai "gioihan = tiết/ngày".
+- Trong lúc giải, kho bị sửa song song: mở ô nghỉ T4 sáng của CN.Hải + xếp lại (14 buổi lẻ), sau đó có tab lưu lại y nguyên. Đã giải lại trên bản mới,
+  ghi qua Chrome `TKBStorage.saveRemoteSchoolData` có chốt so nội dung (hash lưới + mọi khoá khác), xoá `tkbSolverResult`/`tkbGapProgressBaseline`.
+- **Kết quả (bản F, `--wmove 2` từ lưới A)**: 0 buổi 1 tiết (trước 14), 237 buổi (240), 27 tiết trống (27), 0 trống 2; verify `LOI: khong co`,
+  `rb_check.js` **RB 0** (bản trước RB 1: 9A5 Toán thiếu cụm 2 tiết, đã sửa), giữ 46 ghim ChCờ/SHL. Sao lưu: `scratch/thd_ad4acb_1218/live3.json`
+  (kho ngay trước khi ghi) + `base0.json`.
+
 ## 2026-12-12 Sổ tay "xếp TKB theo yêu cầu của trường" cho agent ngoài
 
 - **Chủ dự án**: "viết md cho cách thực hiện sắp xếp của chương trình để giao cho Dot của OpenAI làm".
