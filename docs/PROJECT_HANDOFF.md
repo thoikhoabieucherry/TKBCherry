@@ -9,6 +9,18 @@
 > - [`2026-07-28 – 2026-08-09`](archive/PROJECT_HANDOFF_2026-07-28_2026-08-09.md)
 > Chính sách: đầu mỗi tháng, chuyển các mục của tháng trước vào `docs/archive/`.
 
+## 2026-12-26 TT GDNN-GDTX Đồng Nai TKB 2 (sid `emsr72aluq2`) — khôi phục Phân công bị xoá — ĐÃ GHI vào kho
+
+- **Chủ dự án**: "bạn check khôi phục pccm cho trường này". Cả `emsr72aluq1` và `emsr72aluq2` đều có 0 dòng Phân công, lưới TKB còn nguyên (653 tiết).
+- **Diễn biến (giờ VN, dựng lại từ WAL)**: 07:34:19 TKB 1 còn 378 phân công / 211 ô số tiết / 226 ô giới hạn → 07:34:38 cả 3 bảng về 0, mọi khoá khác
+  giữ nguyên (đúng dấu vết nút "Xóa" ở Phân công, `deleteAllPCCM`) → 07:47 tạo TKB 2 bằng sao chép TKB 1 đã rỗng.
+- **Cứu**: bản trước lúc xoá nằm ở khung WAL **chu kỳ cũ** (salt khác header, chưa bị ghi đè), ghép lại bằng cách đọc ô leaf rồi lần chuỗi trang overflow
+  (`scratch/gdtxdn2/r6.py`). Mới hơn bản sao lưu 24/11 (7 dòng đổi GV, thêm 99 ô số tiết).
+- **Ghi TKB 2 lúc 11:16** (`_updatedAt` 1798258614102): chỉ trả 3 bảng, `begin immediate`, dừng nếu kho đã có phân công hoặc danh mục đổi; đọc lại khớp 100%.
+  Sao lưu trên VPS `/root/tkb-backups/recover-emsr72aluq2-20261226-041438/` (db + WAL, kho trước khi ghi, bản TKB 1 trước khi xoá).
+- **Còn mở**: TKB 1 vẫn 0 phân công (chưa ghi, chờ chủ dự án quyết). GV trên lưới khớp phân công 100%, nhưng 12 cặp lớp–môn Sử/Địa lệch số tiết
+  (phân công 659, lưới 653) vì trường sửa số tiết sau lượt xếp 07:12 → cần xếp lại.
+
 ## 2026-12-18 THCS Trần Hưng Đạo (sid `ad4acb5dcf6`, 23 lớp/45 GV) — gỡ hết buổi 1 tiết — ĐÃ GHI vào kho
 
 - **Chủ dự án**: "TKB này bị gì mà vẫn bị 3 buổi 1 tiết" → "xử lý triệt để cho tôi nhanh lên". Kho khác hẳn trường THĐ 61 lớp (`cquz335tkr*`).
