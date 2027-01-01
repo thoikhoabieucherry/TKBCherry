@@ -11,6 +11,34 @@
 > - [`2026-07-28 – 2026-08-09`](archive/PROJECT_HANDOFF_2026-07-28_2026-08-09.md)
 > Chính sách: đầu mỗi tháng, chuyển các mục của tháng trước vào `docs/archive/`.
 
+## 2027-01-01 THCS Trần Hưng Đạo TKB 3 (sid `cquz335tkr3`, áp dụng 11/01/2027) — "Yêu cầu chỉnh TKB HKII (Lần 4)", xếp lại toàn trường — ĐÃ GHI vào kho
+
+- **Chủ dự án**: "xem file phân công mới nhất từ trường xếp TKB mới … phải tối ưu … lưu ý căn phòng như HKI". Nguồn `../phancong/tranhungdao/moi/Yêu cầu xếp TKB 01.2027.docx`. Kho ban đầu = bản sao TKB 2 (chỉ khác `meta`).
+- **Tiết**: bỏ 61 tiết AI của GVCN (giữ 17 tiết `AI-LK`); CN K8 1→2, K9 2→1; K9 Văn/Toán 4→6, Anh 3→5 (tuyển sinh); IC3 còn 1 tiết ở 6A1–5, 7A1–5, 8A1–8. Tổng vẫn 2152 tiết lớp.
+- **Phân công**: 95 ô đổi (không kể AI của GVCN), mọi dòng "chuyển của X cho Y" đều khớp GV cũ trong kho. 3 GV mới: `TO.Nam` (Hải Nam, chỉ chiều T3 + T6), `TN.Quỳnh` (Thúy Quỳnh, sáng T2/5/6 + chiều T3/4),
+  `MT.Dương` (Lê Thùy Dương, 27 lớp). Vy, Hà Nhung, MT.Nguyệt, MT.Tiên hết lớp nhưng vẫn còn trong danh sách GV.
+- **Chủ dự án chốt 4 điểm**: (1) 9A1, 9A2 có 43 tiết > 40 ô bán trú → **học thêm 3 tiết sáng T7**; (2) "cô Mai canh bán trú" = `LĐ.Mai`; (3) thầy Thái (Văn) **được xếp dạy chiều T4**; (4) AVTC 8A4 của cô Vy → `AV.MDuyên`.
+- **Phòng như HKI**: 8 phòng dự trữ → tối đa 8 lớp trái buổi cùng tiết T2–T6 (T7 không chặn vì phòng bán trú trống, HKI cũng vậy). Luật này chỉ nằm trong mô hình giải, **kho chưa có** nên nút Cherry/Tối ưu không biết.
+- **Luật cứng khác**: liên kết không xen kẽ chính khóa, GDTC tiết đôi không vắt ra chơi, lớp ≤8 tiết/ngày, buổi lớp ≥2 tiết, môn ≤2 tiết/ngày, mọi GV 0 buổi 1 tiết (trừ MT.Mơ) và 0 trống 2, GV ≤8 tiết/ngày trừ MT/Nhạc/CN
+  (luật cuối đã ghi vào Yêu cầu: `teacher[gv].maxPeriods.day`). Không giữ TKB HKI (1800 ô khác).
+- **Cách giải** (`scratch/thd3/`): `thd.py` (áp yêu cầu) → `m4.py` (mô hình mới) → `feas2.py` (toàn trường, KHÔNG mục tiêu, tạm bỏ luật lịch GV: 47 s ra đủ tiết, gợi ý từ lưới còn ~20 chỗ thiếu) → `lns4.py --q` (song song, ghép kết quả) →
+  `verify.py` (độc lập) → `store.py` → `apply.py`. Bài học: lấp dần bằng LNS có phạt thiếu tiết chậm hơn hẳn; vùng 13 lớp × 70 s × 7 luồng hiệu quả nhất ở giai đoạn cuối (620 → 610 buổi trong 10 phút).
+- **Kết quả** (`verify.py` 0 lỗi, `rb_check.js` RB 0):
+
+  | | TKB 2 (HKI) | TKB 3 (HKII) |
+  |---|---|---|
+  | Tiết GV dạy | 2156 | 2158 |
+  | Buổi dạy GV | 644 | 610 |
+  | Tiết trống | 19 | 2 |
+  | Buổi trống ≥2 / buổi 1 tiết | 0 / 1 | 0 / 1 (MT.Mơ sáng T4) |
+  | Lớp phải học 4 buổi trái/tuần | 12 | 3 (6A10, 6A14, 7A9) |
+  | Môn chính khóa ở trái buổi | 41 | 43 (21 là Văn/Toán/Anh K9) |
+
+  Dừng theo thời gian, chưa chứng minh tối ưu tuyệt đối (cận dưới rời từng GV: 520 buổi).
+- **Ghi** 23:56 (`_updatedAt` 1798822606026, `BEGIN IMMEDIATE` + so toàn văn kho): đọc lại khớp, TKB 1 và TKB 2 không đổi. Sao lưu VPS `/root/tkb-backups/thd-school_cquz335tkr3-20270101-165646/`, máy `scratch/thd3/live0.json`; bản cuối `store_final.json`.
+  Chưa mở trang trên trình duyệt để xem bằng mắt. Tab `sapxep` mở từ trước phải Ctrl+F5, đừng Lưu.
+- `run_tests.py`: 6 test `js-e2e/planner_*_node` FAIL ("khong thay ket thuc ham …"), y hệt log hai phiên An Nhơn Tây và Phạm Văn Hai cùng ngày; phiên này không đổi mã nguồn. Chưa điều tra.
+
 ## 2027-01-01 THCS An Nhơn Tây TKB 4 (sid `6c5p6ewusv4`, áp dụng 11/01/2027) — PCCM HKII "lần 4", bỏ liên kết, xếp lại toàn trường — ĐÃ GHI vào kho
 
 - **Chủ dự án** chuyển lời trường: xếp TKB HKII, "xem kĩ sheet 3 PPGD vì HKII bỏ các chương trình liên kết nên khối 6, 7, 8 còn 29 tiết; sheet 2 tô màu GV đổi phân công", "phải tối ưu".
