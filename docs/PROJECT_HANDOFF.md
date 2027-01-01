@@ -39,6 +39,32 @@
   Chưa mở trang trên trình duyệt để xem bằng mắt. Tab `sapxep` mở từ trước phải Ctrl+F5, đừng Lưu.
 - `run_tests.py`: 6 test `js-e2e/planner_*_node` FAIL ("khong thay ket thuc ham …"), y hệt log hai phiên An Nhơn Tây và Phạm Văn Hai cùng ngày; phiên này không đổi mã nguồn. Chưa điều tra.
 
+## 2027-01-02 THCS Lý Thường Kiệt TKB 5 (sid `b5ace32aec5`, áp dụng 11/01/2027) — điều chỉnh phân công HK2 — ĐÃ GHI vào kho
+
+- **Nguồn** `../phancong/lythuongkiet/moi/01.01.27 - ĐIỀU CHỈNH PHÂN CÔNG CM HK2.docx`. Kho ban đầu = bản sao TKB 4 + ô nghỉ trường tự sửa (AN.My nghỉ sáng T7, mở sáng T5; GD.Sương mở chiều T6; KH.Trang nghỉ sáng T7 t1-4; TI.Thành nghỉ chiều T3).
+- **Trường trả lời 01/01** (qua chủ dự án): (1) 8/5–8/13 thành 35 tiết do CN8 = 2, khung cũ chỉ chứa 34 → **thêm 1 buổi sáng trái buổi** ("thử"); (2) GDĐP 7/13 file bỏ sót → **cô Lan Nhi (`VA.Nhi`)**; (3) 9/16, 9/17 giữ chiều T6 chỉ tiết 3 (nên có thêm một chiều 1 tiết: 9/16 T3, 9/17 T4).
+- **Phân công**: 31 ô PCCM (30 theo file + GDĐP 7/13); CN K8 1→2 (mỗi buổi 1 tiết, 2 ngày khác nhau), CN K9 2→1. LS.Nhi2 và GD.Hữu còn 0 tiết (vẫn để trong danh sách GV).
+- **Ô trường chỉ định**: Tin 6/10, 6/11, 6/13 ở T3 sáng t3-5; TI.Thành trống chiều T6 (ghi thành ô nghỉ); GDCD 7/1–7/4 chiều T6; 9/19 GDTC T5 sáng t1-2, Stem + KNS (Stem.1, KNS.2) chiều T5 t4-5.
+- **Khung**: 8/5–8/13 = 1 buổi sáng cũ (4 tiết) + buổi sáng mới 2-3 tiết (AVBN+KNS hoặc GDTC) + sáng T7 còn 3-4 tiết; 8/1–8/4 sáng T7 3→4 tiết; K9 thường bớt 1 tiết sáng T7 (9/5, 9/11 dời KNS sang chiều); bán trú K8 thêm / K9 bớt 1 tiết chiều.
+- **Môn liên kết/Tin/GDTC dời ô** vì bắt buộc: Tin 6/9 (TI.Thắng trùng giờ), Tin 9/8 (T7 còn 3 tiết), KNS 7/6 (KNS.2 nhường 9/19), KNS của lớp đổi khung, AVBN/GDTC của 8/5–8/13. THQT và HĐTN không đổi ô nào.
+- **Mô hình** `scratch/ltk6/`: `data16.py` → `build16.py` (`--mode A` = tiết 5 sáng, `--mode B` = buổi sáng thứ hai) → `lns16.py`/`runlns.sh` → `store16.py` → `verify16.py` (độc lập) + `rb_check.js` → `apply16.py`.
+  Bài học: xuất phát từ lưới gần TKB cũ nhất (`--stay`) tốt hơn lưới khả thi bất kỳ; nạp hint bằng `proto.solution_hint.extend` nhanh hơn ~2 s/vòng; bước "mix" (chỉ thả các ô hai tiến trình khác nhau) ghép được cải tiến của các tiến trình song song.
+- **Kết quả** (`verify16.py` 0 lỗi, RB app 0):
+
+  | GV trường | TKB 4 | TKB 5 |
+  |---|---|---|
+  | Buổi dạy / ngày dạy | 582 / 397 | 588 / 407 |
+  | Tiết trống (GV nhiều nhất) | 40 (2) | 21 (1) |
+  | Buổi 1 tiết / trống ≥2 | 1 / 0 | 1 / 0 |
+  | Lượt GV dạy >8 tiết/ngày | 17 | 4 |
+
+  Buổi 1 tiết = TA.Linh sáng T2 (trường đã chấp nhận 27/10; `linh.py` chứng minh không tránh được nếu không đặt môn chính khoá lớp 8 vào sáng ngày thường). >8 tiết/ngày còn TI.Hùng ×3 (Tin/THQT ghim) và MT.Tùng 9 (GV chỉ dạy MT, được phép).
+  GV giữ chỗ KNS/Stem: 13 buổi 1 tiết (TKB 4: 11), 0 trống ≥2. Luật ≤8 tiết/ngày đã ghi vào Yêu cầu GV (`maxPeriods.day`), trừ AN/MT/CN và TI.Hùng.
+  Ngoại lệ: Nhạc 8/11 ở sáng T2 (AN.My nghỉ sáng T7 nên 4 lớp K8 chỉ còn 3 ô chiều T2); 14 lớp KNS không liền kề AVBN (TKB 4: 15). Chưa chứng minh tối ưu tuyệt đối (dừng khi LNS hết cải thiện).
+- **Ghi** `_updatedAt` 1798824475004 (`BEGIN IMMEDIATE` + so toàn văn kho), đọc lại khớp, TKB 4 không đổi. Sao lưu VPS `/root/tkb-backups/ltk6-20270101-172755/`; bản sao `../phancong/lythuongkiet/kho_b5ace32aec5_tkb5_HK2_20270102.json` + `saoluu_b5ace32aec5_truoc_HK2_20270101.json`.
+  Chưa mở trang trên trình duyệt xem bằng mắt. Tab `sapxep` mở từ trước phải Ctrl+F5, đừng Lưu. Không đổi mã nguồn, không deploy.
+- **`run_tests.py`**: 7 test đỏ mới so mốc; 6 test js-e2e giống hệt lượt chạy phiên An Nhơn Tây 01/01, `test_engine_v3_co_teacher_shared_fixed` chạy riêng lại thì pass (3/3). `py-infra/test_vps_credentials` đỏ lượt này (phiên trước pass), chưa tìm nguyên nhân.
+
 ## 2027-01-01 THCS An Nhơn Tây TKB 4 (sid `6c5p6ewusv4`, áp dụng 11/01/2027) — PCCM HKII "lần 4", bỏ liên kết, xếp lại toàn trường — ĐÃ GHI vào kho
 
 - **Chủ dự án** chuyển lời trường: xếp TKB HKII, "xem kĩ sheet 3 PPGD vì HKII bỏ các chương trình liên kết nên khối 6, 7, 8 còn 29 tiết; sheet 2 tô màu GV đổi phân công", "phải tối ưu".
