@@ -11,6 +11,34 @@
 > - [`2026-07-28 – 2026-08-09`](archive/PROJECT_HANDOFF_2026-07-28_2026-08-09.md)
 > Chính sách: đầu mỗi tháng, chuyển các mục của tháng trước vào `docs/archive/`.
 
+## 2027-01-01 THCS An Nhơn Tây TKB 4 (sid `6c5p6ewusv4`, áp dụng 11/01/2027) — PCCM HKII "lần 4", bỏ liên kết, xếp lại toàn trường — ĐÃ GHI vào kho
+
+- **Chủ dự án** chuyển lời trường: xếp TKB HKII, "xem kĩ sheet 3 PPGD vì HKII bỏ các chương trình liên kết nên khối 6, 7, 8 còn 29 tiết; sheet 2 tô màu GV đổi phân công", "phải tối ưu".
+  Nguồn `../phancong/annhontay/moi/PCCM HKII (LẦN 4).xlsx`. Kho ban đầu = bản sao TKB 3 (chỉ khác `meta`).
+- **Tiết (PPGD)**: bỏ KNS, STEM, TABN (17 dòng dạy ghép), TATC; CN K8 2→1, K9 1→2; K9 tăng Toán 4→6, Văn 4→6, Anh 3→5 (ôn TS10, cùng GV bộ môn, khớp cột "BDHSG+PĐ l9") → K6–8 29, K9 36 tiết.
+  Phần BDHSG dư ở cột đó KHÔNG đưa vào TKB lớp (như HKI).
+- **Khung (PPGD dòng 18–21)**: sáng 4 tiết; chiều 3 tiết: K6 T2,3,4 · K7 T2,3,5 · K8 T2,4,5 · K9 T2–T6. K9 36 tiết > 35 ô (7 tiết × 5 ngày) → **mở tiết 4 chiều T2 cho cả 8 lớp K9**
+  (Claude chọn vì cho kết quả tốt nhất trong T2/T3/T4/mỗi lớp một ngày; T5, T6 chưa đo riêng; chờ trường xác nhận).
+- **Phân công đổi**: 13 ô, đúng 10 GV tô màu — Toán 6A4, 7A3 → `TO.Nhi`; Anh 7A2 → `TA.Tiên`; CN 7A3–7A8 → `CN.Trân`; HĐTN chủ đề 9A3, 9A4, 9A6, 9A7 → `TNHN.Trâm`.
+  Lệch nguồn: CN 7A3–7A8 chỉ sheet PCCM ghi cô Trân, sheet BPC bỏ sót (lấy theo PCCM); BPC còn ghi "CN 6a8" (không có lớp).
+  HĐTN 9A1/9A4/9A8 vẫn để GVCN dạy 2 tiết như TKB 3 (cột TNHN ghi GVCN 1 tiết, 3 tiết của Phong/Như Thảo/Liêm không ghi lớp).
+- **Luật giữ từ TKB 3**: ngày nghỉ chuyên môn từng tổ, Trân không tiết 1 sáng + nghỉ sáng T5, Thủy chỉ chiều T2–T4, Như Thảo có tiết sáng T2, Phong chỉ T2, MT.Quyên nghỉ T2 + T5, Hà không trống sáng, CBQL gọn 1 buổi khác ngày,
+  tiết đôi 1-2/3-4, GV ≤8 tiết/ngày. Ghim giữ 64 ô (HĐTN T2 sáng 1-2 cả trường, LSĐL 6A1 chiều T2 1-2); **thả ghim tiết 1 chiều T2 môn GVCN** vì chỉ có do KNS/STEM. Luật CN "2 ngày khác nhau" chuyển K8 → K9.
+- **Mô hình** `scratch/annhontay4/`: `parse4.py` (đối chiếu chéo 2 sheet) → `prep4.py` → `model4.py` (viết lại; cứng: 0 buổi 1 tiết, 0 trống 2, ≤1 tiết trống/buổi cho MỌI GV, GDTC 2 ngày khác nhau) → `build4.py` → `check4.py` (độc lập) → `apply4.py`.
+  Cách ra kết quả: `--feas` (bỏ mục tiêu, 11–25 s) rồi LNS; giải thẳng có mục tiêu 300 s thì UNKNOWN. Vùng LNS lớn (k=10–15, 30–45 s) hơn hẳn k=7–8 (286 so với 293 buổi sau 10 phút).
+- **Kết quả** (`check4.py` 0 lỗi, `rb_check.js` RB 0):
+
+  | | TKB 3 | TKB 4 |
+  |---|---|---|
+  | Tiết | 986 | 955 |
+  | Buổi dạy GV (TKB 3 không tính TA.NN) | 312 | 285 |
+  | Buổi 1 tiết / trống ≥2 | 1 / 0 | 0 / 0 |
+  | Tiết trống | 14 | 14 (không GV nào quá 1/tuần) |
+
+  Cùng số tiết cùng số buổi, trừ NV.Ba 7 (TA.Chuẩn 6), LSĐL.Họp và TO.Thu 6 (14 người còn lại 5). Dừng khi LNS hết cải thiện, chưa chứng minh tối ưu tuyệt đối (cận dưới rời từng GV: 270 buổi).
+- **Ghi** 21:06 (`_updatedAt` 1798812410929, `BEGIN IMMEDIATE` + so toàn văn kho): đọc lại khớp, TKB 3 không đổi. Sao lưu VPS `/root/tkb-backups/annhontay4-20270101-210650/`, máy `scratch/annhontay4/live0.json`; bản cuối `store_final.json`.
+  Chưa mở trang trên trình duyệt để xem bằng mắt.
+
 ## 2027-01-01 THCS Phạm Văn Hai TKB 6 (sid `ry7gvvz7vk6`, áp dụng 11/01/2027) — "YÊU CẦU XẾP TKB HỌC KÌ II (LẦN 1)" — ĐÃ GHI vào kho
 
 - **Chủ dự án**: "xem file phân công mới nhất từ trường xếp TKB mới … lưu ý phải tối ưu nhé". Nguồn `../phancong/phamvanhai/hk2/`: Word yêu cầu + Excel `5. PCCM - TKB TỪ 11-01-2027 (HKII).xls`.
