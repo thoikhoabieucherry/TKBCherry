@@ -11,6 +11,18 @@
 > - [`2026-07-28 – 2026-08-09`](archive/PROJECT_HANDOFF_2026-07-28_2026-08-09.md)
 > Chính sách: đầu mỗi tháng, chuyển các mục của tháng trước vào `docs/archive/`.
 
+## 2027-01-02 (lần 3) THCS Lý Thường Kiệt TKB 5 (sid `b5ace32aec5`) — bỏ tiết Anh 8/13 ở sáng T3 — ĐÃ GHI vào kho 10:12
+
+- **Trường**: "Lớp 8/13, học chính khoá buổi chiều nhưng sáng thứ 3 lại có 1 tiết tiếng Anh (tiết 4). Nhờ em xem lại". Tiết này do lần 2 đặt để TA.Linh hết buổi 1 tiết → từ nay coi **môn chính khoá lớp 8 KHÔNG nằm ở sáng ngày thường** là luật cứng (trừ Nhạc 8/11 đang bắt buộc).
+- **Sửa**: buổi sáng thứ hai của 8/13 từ T3 (KNS, Anh) sang T6 (KNS t2, AVBN t3-4, GV AVBN.4→AVBN.2); sáng T7 còn CN, LSĐL, LSĐL (t3-5); Anh 8/13 = T4 chiều t5 + T5 chiều t4-5. KNS 6/3: T3 sáng t5 → T6 sáng t1.
+  Chỉ 49 ô / 11 lớp khác bản lần 2 (6/1, 6/2, 6/3, 6/4, 6/5, 6/10, 6/13, 8/3, 8/10, 8/13, 8/17).
+- **Kết quả** (`verify17.py` 0 lỗi, RB app 0): GV trường 590 buổi / 408 ngày / 32 tiết trống (không ai quá 1) / 0 trống ≥2 / **1 buổi 1 tiết: TA.Linh sáng T3 t5 (6/4)**; GV KNS/Stem 0 buổi 1 tiết; 15 lớp KNS không kề AVBN (8/13 nay kề, 6/3 thì không).
+  Buổi lẻ của TA.Linh không tránh được khi cô nghỉ T6 + T7 (`linh.py` INFEASIBLE): chỉ có 6/4 (3 tiết) học buổi sáng. Muốn hết: mở sáng T7 cho cô, hoặc đổi phân công.
+  Nhạc 8/11 vẫn ở T2 sáng t3: AN.My chỉ mở T2 + sáng T5, chiều T2 còn 3 ô cho 4 lớp K8.
+- **Cách giải**: `build17.py --skel 1 --devlink m2.json --linh 1 --amax 1` (môn liên kết đổi ít nhất, OPTIMAL 2 s) → `fix813.py` → `lns813.py` / `lns813b.py` (phạt mỗi ô khác bản trường đang xem).
+- **Ghi** `_updatedAt` 1798859575829, đọc lại khớp, TKB 4 không đổi. Sao lưu VPS `/root/tkb-backups/ltk6-20270102-031255/`; bản sao `../phancong/lythuongkiet/kho_b5ace32aec5_tkb5_HK2_lan3_20270102.json` + `saoluu_b5ace32aec5_truoc_lan3_20270102.json`. Chưa mở trang xem bằng mắt. Không đổi mã nguồn, không deploy.
+- **Test** (chạy song song): không có lỗi mới; 6 test js-e2e đỏ như các phiên trước, `test_cloud_run_deploy_assets` đỏ sẵn trong mốc, `test_vps_deploy_packaging` pass 16/16. `tests/test_vps_credentials.py` KHÔNG chạy (quy tắc auto mode).
+
 ## 2027-01-02 THCS Trần Hưng Đạo TKB 3 (sid `cquz335tkr3`) — 4 yêu cầu bổ sung của trường — ĐÃ GHI vào kho
 
 - **Yêu cầu** (chủ dự án dán): (1) thầy Hà, thầy Thái, Vân Anh, Thuỷ Tiên nghỉ T7; (2) cô Hậu, cô Tiên (Nhạc) nghỉ T7 họp CM; (3) cô Thuý canh bán trú vướng tiết 1 chiều T3;
