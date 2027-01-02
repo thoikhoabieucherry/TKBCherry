@@ -11,6 +11,27 @@
 > - [`2026-07-28 – 2026-08-09`](archive/PROJECT_HANDOFF_2026-07-28_2026-08-09.md)
 > Chính sách: đầu mỗi tháng, chuyển các mục của tháng trước vào `docs/archive/`.
 
+## 2027-01-02 (lần 2) THCS Lý Thường Kiệt TKB 5 (sid `b5ace32aec5`) — gom hết buổi 1 tiết, kể cả GV KNS/Stem — ĐÃ GHI vào kho 08:43
+
+- **Chủ dự án**: "tiết lẻ 1 tiết nhiều quá có thể tối ưu ko". Bản 00:27 (mục dưới) còn 14 buổi 1 tiết: 13 của GV giữ chỗ KNS/Stem + TA.Linh sáng T2. Nguyên nhân: mô hình phạt nhẹ nhóm KNS/Stem (trường từng cho phép 11/11) và ghim cứng ô KNS/Stem của phần lớn lớp.
+- **Cách làm** (`scratch/ltk6/`): `build17.py` = build16 + `--kall 1` (thả KNS mọi lớp), `--sall 1` (thả Stem), `--adjmax N` (trần số lớp KNS không kề AVBN), `--skel 1` (bài rút gọn chỉ KNS/Stem/AVBN/GDTC + GV lịch chặt, giải tới OPTIMAL trong 10–50 s), `--devlink` (đổi ít ô nhất so với lưới có sẵn).
+  `lns17.py` thêm vùng `lk` (lớp có GV KNS/Stem còn buổi lẻ), `gap17.py` ghép khung mới vào lưới tốt, `verify17.py` (= verify16 + cho đổi Stem.1/Stem.2), `singles.py` liệt kê buổi 1 tiết theo từng GV.
+- **Đã chứng minh** (CP-SAT, bài rút gọn, giữ ≤2 tiết chính khoá ở sáng ngày thường): 0 buổi 1 tiết + 0 trống ≥2 cần **ít nhất 15** lớp KNS không kề AVBN (14 thì INFEASIBLE). TKB 4 cũng là 15.
+- **Kết quả** (`verify17.py` 0 lỗi, RB app 0):
+
+  | | TKB 4 | TKB 5 bản 00:27 | TKB 5 bản 08:43 |
+  |---|---|---|---|
+  | Buổi 1 tiết: GV trường / KNS, Stem | 1 / 11 | 1 / 13 | **0 / 0** |
+  | Trống ≥2 (mọi GV) | 0 | 0 | 0 |
+  | Tiết trống 1: GV trường / ngoài trường | 40 / 8 | 21 / 10 | 26 / 16 |
+  | Buổi / ngày GV trường | 582 / 397 | 588 / 407 | 589 / 408 |
+  | Lớp KNS không kề AVBN | 15 | 14 | 15 |
+
+- **Đánh đổi**: KNS đổi ô so với TKB 4 ở 27 lớp (trước 15): thêm 6/4, 6/6, 6/9, 7/1, 8/7, 8/8, 8/9, 8/11, 8/15, 8/16, 9/9, 9/17, mọi lớp khác đã đổi từ bản trước; Stem 8/15; AVBN thêm 8/9. 2 tiết chính khoá ở sáng ngày thường: Nhạc 8/11 (T2 t3) và Anh 8/13 (T3 t4).
+  >8 tiết/ngày: TI.Hùng ×3 (Tin/THQT ghim), AN.Sinh 10 (T4, GV chỉ dạy Nhạc, được phép). 709 ô khác bản 00:27. 9/17 chiều 1 tiết ngoài T6 nay là T5.
+- **Ghi** `_updatedAt` 1798854235085, đọc lại khớp, TKB 4 không đổi. Sao lưu VPS `/root/tkb-backups/ltk6-20270102-014355/`; bản sao `../phancong/lythuongkiet/kho_b5ace32aec5_tkb5_HK2_lan2_20270102.json` + `saoluu_b5ace32aec5_truoc_lan2_20270102.json`. Chưa mở trang xem bằng mắt. Không đổi mã nguồn, không deploy.
+- **Test** (chạy từng nhóm song song): 6 test js-e2e đỏ như các phiên trước; `test_engine_v3_edge_pair_rule` đỏ khi máy đang tải nặng, chạy riêng lại pass 8/8 (`test_engine_v3_co_teacher_shared_fixed` lần này pass). `tests/test_vps_credentials.py` KHÔNG chạy (quy tắc auto mode chặn), `test_vps_deploy_packaging` chạy quá 50 s bị cắt (trong mốc vốn đã đỏ).
+
 ## 2027-01-01 THCS Trần Hưng Đạo TKB 3 (sid `cquz335tkr3`, áp dụng 11/01/2027) — "Yêu cầu chỉnh TKB HKII (Lần 4)", xếp lại toàn trường — ĐÃ GHI vào kho
 
 - **Chủ dự án**: "xem file phân công mới nhất từ trường xếp TKB mới … phải tối ưu … lưu ý căn phòng như HKI". Nguồn `../phancong/tranhungdao/moi/Yêu cầu xếp TKB 01.2027.docx`. Kho ban đầu = bản sao TKB 2 (chỉ khác `meta`).
