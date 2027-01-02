@@ -11,6 +11,20 @@
 > - [`2026-07-28 – 2026-08-09`](archive/PROJECT_HANDOFF_2026-07-28_2026-08-09.md)
 > Chính sách: đầu mỗi tháng, chuyển các mục của tháng trước vào `docs/archive/`.
 
+## 2027-01-02 THCS Trần Hưng Đạo TKB 3 (sid `cquz335tkr3`) — 4 yêu cầu bổ sung của trường — ĐÃ GHI vào kho
+
+- **Yêu cầu** (chủ dự án dán): (1) thầy Hà, thầy Thái, Vân Anh, Thuỷ Tiên nghỉ T7; (2) cô Hậu, cô Tiên (Nhạc) nghỉ T7 họp CM; (3) cô Thuý canh bán trú vướng tiết 1 chiều T3;
+  (4) cô Ngọc Duyên và cô Huyền "xếp cùng lớp" 11 lớp 6/4, 6/7, 6/8, 6/10, 6/14–6/17, 7/5, 7/9, 7/12, nghỉ tiết 5 chiều T4.
+- **Đối chiếu mã**: `TO.Hà`, `VA.Thái`, `TN.Anh`, `VA.Tiên`, `AN.Hậu`, `AN.Tiên`, `GD.Thúy` (chặn cả t5 sáng + t1 chiều T2–T6 như người canh bán trú khác), `AV.NDuyên`, `AV.Huyền`.
+- **Mục 4 hiểu là dạy chung**: 11 lớp = đúng 3 lớp của Ngọc Duyên + 8 lớp của Huyền. Ghi thành 11 dòng Dạy ghép `Anh-<lớp>` (DG004–DG014, như `Toán-6A3`), bỏ `<lớp>|Anh` trong phân công; mỗi cô 33 tiết/9 buổi.
+  Tổ Anh nghỉ T6 + nghỉ t5 chiều T4 → tối thiểu 4 tiết Anh của lớp học chiều phải nằm trái buổi sáng (CP-SAT chứng minh).
+- **Kết quả** (`scratch/thd3b/verify.py` 0 lỗi, `yc4.py` 0 lỗi đọc thẳng từ kho, RB 0): GV 610 → 615 buổi (riêng hai cô dạy chung +8), trống 2 → 7 tiết, trống ≥2: 0, buổi 1 tiết: 1 (MT.Mơ),
+  phòng trái buổi T2–T6 vẫn ≤8, lớp 4 buổi trái 3 → 4 (thêm 7A6). 480/2152 ô đổi, 49 lớp. Chưa chứng minh tối ưu tuyệt đối.
+- **Cách giải** (bài học): bỏ ô vướng rồi lấp lại → lưới trôi xa (887 ô, 630 buổi). Tốt hơn: giữ NGUYÊN lưới đang chạy, cho yêu cầu mới thành phạt mềm 1500/ô (`P["newoff"]`, `P["duo"]` trong `scratch/thd3b/m4.py`) rồi LNS `--q`
+  → sau 10 phút còn 2 ô vướng, chỉ 323 ô đổi; gỡ nốt bằng `tg.py`.
+- **Ghi** 08:58 (`_updatedAt` 1798855118202), đọc lại khớp, TKB 1 và TKB 2 không đổi. Sao lưu VPS `/root/tkb-backups/thd-school_cquz335tkr3-20270102-015838/`, máy `scratch/thd3b/live0.json`. Chưa mở trang xem bằng mắt; tab `sapxep` cũ phải Ctrl+F5, đừng Lưu.
+- `run_tests.py`: KETQUA_TEST
+
 ## 2027-01-02 (lần 2) THCS Lý Thường Kiệt TKB 5 (sid `b5ace32aec5`) — gom hết buổi 1 tiết, kể cả GV KNS/Stem — ĐÃ GHI vào kho 08:43
 
 - **Chủ dự án**: "tiết lẻ 1 tiết nhiều quá có thể tối ưu ko". Bản 00:27 (mục dưới) còn 14 buổi 1 tiết: 13 của GV giữ chỗ KNS/Stem + TA.Linh sáng T2. Nguyên nhân: mô hình phạt nhẹ nhóm KNS/Stem (trường từng cho phép 11/11) và ghim cứng ô KNS/Stem của phần lớn lớp.
@@ -30,7 +44,7 @@
 - **Đánh đổi**: KNS đổi ô so với TKB 4 ở 27 lớp (trước 15): thêm 6/4, 6/6, 6/9, 7/1, 8/7, 8/8, 8/9, 8/11, 8/15, 8/16, 9/9, 9/17, mọi lớp khác đã đổi từ bản trước; Stem 8/15; AVBN thêm 8/9. 2 tiết chính khoá ở sáng ngày thường: Nhạc 8/11 (T2 t3) và Anh 8/13 (T3 t4).
   >8 tiết/ngày: TI.Hùng ×3 (Tin/THQT ghim), AN.Sinh 10 (T4, GV chỉ dạy Nhạc, được phép). 709 ô khác bản 00:27. 9/17 chiều 1 tiết ngoài T6 nay là T5.
 - **Ghi** `_updatedAt` 1798854235085, đọc lại khớp, TKB 4 không đổi. Sao lưu VPS `/root/tkb-backups/ltk6-20270102-014355/`; bản sao `../phancong/lythuongkiet/kho_b5ace32aec5_tkb5_HK2_lan2_20270102.json` + `saoluu_b5ace32aec5_truoc_lan2_20270102.json`. Chưa mở trang xem bằng mắt. Không đổi mã nguồn, không deploy.
-- **Test** (chạy từng nhóm song song): 6 test js-e2e đỏ như các phiên trước; `test_engine_v3_edge_pair_rule` đỏ khi máy đang tải nặng, chạy riêng lại pass 8/8 (`test_engine_v3_co_teacher_shared_fixed` lần này pass). `tests/test_vps_credentials.py` KHÔNG chạy (quy tắc auto mode chặn), `test_vps_deploy_packaging` chạy quá 50 s bị cắt (trong mốc vốn đã đỏ).
+- **Test** (chạy từng nhóm song song): 6 test js-e2e đỏ như các phiên trước; `test_engine_v3_edge_pair_rule` đỏ khi máy đang tải nặng, chạy riêng lại pass 8/8 (`test_engine_v3_co_teacher_shared_fixed` lần này pass). `tests/test_vps_credentials.py` KHÔNG chạy (quy tắc auto mode chặn), `test_vps_deploy_packaging` chạy quá 50 s bị cắt nên chưa có kết quả lần này (không có trong mốc; đỏ ở log phiên An Nhơn Tây và đêm 02/01).
 
 ## 2027-01-01 THCS Trần Hưng Đạo TKB 3 (sid `cquz335tkr3`, áp dụng 11/01/2027) — "Yêu cầu chỉnh TKB HKII (Lần 4)", xếp lại toàn trường — ĐÃ GHI vào kho
 
