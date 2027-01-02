@@ -23,7 +23,7 @@
 - **Cách giải** (bài học): bỏ ô vướng rồi lấp lại → lưới trôi xa (887 ô, 630 buổi). Tốt hơn: giữ NGUYÊN lưới đang chạy, cho yêu cầu mới thành phạt mềm 1500/ô (`P["newoff"]`, `P["duo"]` trong `scratch/thd3b/m4.py`) rồi LNS `--q`
   → sau 10 phút còn 2 ô vướng, chỉ 323 ô đổi; gỡ nốt bằng `tg.py`.
 - **Ghi** 08:58 (`_updatedAt` 1798855118202), đọc lại khớp, TKB 1 và TKB 2 không đổi. Sao lưu VPS `/root/tkb-backups/thd-school_cquz335tkr3-20270102-015838/`, máy `scratch/thd3b/live0.json`. Chưa mở trang xem bằng mắt; tab `sapxep` cũ phải Ctrl+F5, đừng Lưu.
-- `run_tests.py`: KETQUA_TEST
+- **Test** (từng nhóm song song): js-guard, py-solver, js-syntax không có lỗi mới; js-e2e đỏ đúng 6 test `planner_*_node` như các phiên trước. Nhóm py-infra chưa chạy đủ: bỏ `test_vps_credentials` (luật chặn) và `test_vps_deploy_packaging`. Phiên này không đổi mã nguồn.
 
 ## 2027-01-02 (lần 2) THCS Lý Thường Kiệt TKB 5 (sid `b5ace32aec5`) — gom hết buổi 1 tiết, kể cả GV KNS/Stem — ĐÃ GHI vào kho 08:43
 
